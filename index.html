@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="v4.0" />
-  <meta name="build-date" content="2026-11-13" />
-  <title>好書研究所 by AJ Studio | 世界名著精讀與財經投資實驗室 v4.0</title>
+  <meta name="version" content="v4.3" />
+  <meta name="build-date" content="2026-11-23" />
+  <title>好書研究所 by AJ Studio | 世界名著精讀與財經投資實驗室 v4.3</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -67,7 +67,7 @@
                 好書研究所 <span class="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400">by AJ Studio</span>
               </h1>
               <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-300">
-                v4.0 財經實驗室版
+                v4.3 財經實驗室版
               </span>
             </div>
             <p id="headerSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">正在載入書庫模組...</p>
@@ -527,7 +527,7 @@
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <div>好書研究所 by AJ Studio • 世界經典名著精讀與財經投資實驗室（模組化公開版）</div>
       <div class="flex items-center space-x-3">
-        <span class="footer-version" style="font-size:0.75rem; color:#86868b;">Version: v4.0 (Build 20261113)</span>
+        <span class="footer-version" style="font-size:0.75rem; color:#86868b;">Version: v4.3 (Build 20261123)</span>
       </div>
     </div>
   </footer>
@@ -598,7 +598,7 @@
 
   <!-- ================= MAIN APPLICATION LOGIC ================= -->
   <script>
-    console.log("%c Project Version %c v4.0 [2026-11-13] ", "background:#ff6b00;color:#fff;padding:2px 6px;border-radius:3px 0 0 3px;", "background:#1d1d1f;color:#00f2fe;padding:2px 6px;border-radius:0 3px 3px 0;");
+    console.log("%c Project Version %c v4.3 [2026-11-23] ", "background:#ff6b00;color:#fff;padding:2px 6px;border-radius:3px 0 0 3px;", "background:#1d1d1f;color:#00f2fe;padding:2px 6px;border-radius:0 3px 3px 0;");
 
     const libraryBooks = window.BOOK_LIBRARY || [];
 
@@ -753,11 +753,34 @@
       return voices.find(v => (v.lang || '').toLowerCase().startsWith('en')) || null;
     }
 
+    const IS_MOBILE_TTS = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    let utterWatchdog = null;
+    let screenWakeLock = null;
+
+    async function acquireWakeLock() {
+      try {
+        if ('wakeLock' in navigator && !screenWakeLock) {
+          screenWakeLock = await navigator.wakeLock.request('screen');
+          screenWakeLock.addEventListener('release', () => { screenWakeLock = null; });
+        }
+      } catch (e) {}
+    }
+
+    function releaseWakeLock() {
+      try {
+        if (screenWakeLock) {
+          screenWakeLock.release();
+          screenWakeLock = null;
+        }
+      } catch (e) {}
+    }
+
     function chunkText(text) {
       if (!text) return [];
       const clean = text.replace(/\*\*/g, '').replace(/[#\[\]`_]/g, ' ').trim();
+      const maxLen = IS_MOBILE_TTS ? 45 : 85;
       const raw = clean.split(/([。！？\n；;!?]+|\.\s+)/);
-      const chunks = [];
+      const primary = [];
       let temp = '';
       for (let i = 0; i < raw.length; i++) {
         const part = raw[i];
@@ -765,19 +788,40 @@
         if (part.match(/^[。！？\n；;!?]+$/) || part.match(/^\.\s+$/)) {
           temp += part;
           if (temp.trim().length > 0) {
-            chunks.push(temp.trim());
+            primary.push(temp.trim());
             temp = '';
           }
         } else {
-          if (temp.length + part.length > 90) {
-            if (temp.trim().length > 0) chunks.push(temp.trim());
+          if (temp.length + part.length > maxLen) {
+            if (temp.trim().length > 0) primary.push(temp.trim());
             temp = part;
           } else {
             temp += part;
           }
         }
       }
-      if (temp.trim().length > 0) chunks.push(temp.trim());
+      if (temp.trim().length > 0) primary.push(temp.trim());
+
+      // Secondary comma split for long clauses on mobile
+      const chunks = [];
+      for (const seg of primary) {
+        if (seg.length <= maxLen) {
+          chunks.push(seg);
+        } else {
+          const sub = seg.split(/([，,、：:]+)/);
+          let buf = '';
+          for (const p of sub) {
+            if (!p) continue;
+            if (buf.length + p.length > maxLen && buf.trim().length > 0) {
+              chunks.push(buf.trim());
+              buf = p;
+            } else {
+              buf += p;
+            }
+          }
+          if (buf.trim().length > 0) chunks.push(buf.trim());
+        }
+      }
       return chunks.filter(c => c.length > 0);
     }
 
@@ -803,19 +847,26 @@
       document.getElementById('btnPauseIcon').textContent = '⏸️';
       document.getElementById('btnPauseText').textContent = '暫停';
 
+      acquireWakeLock();
+
       clearInterval(heartbeatTimer);
-      heartbeatTimer = setInterval(() => {
-        if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
-          window.speechSynthesis.pause();
-          window.speechSynthesis.resume();
-        }
-      }, 9000);
+      // Desktop Chromium has a 15s TTS stall bug fixed by pause/resume;
+      // on mobile (iOS/Android), pause() kills the utterance at ~9s, so we use short chunks + watchdog instead!
+      if (!IS_MOBILE_TTS) {
+        heartbeatTimer = setInterval(() => {
+          if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+            window.speechSynthesis.pause();
+            window.speechSynthesis.resume();
+          }
+        }, 9000);
+      }
 
       speakNextChunk();
     }
 
     function speakNextChunk() {
-      if (!isSpeaking) return;
+      clearTimeout(utterWatchdog);
+      if (!isSpeaking || isPaused) return;
       if (currentQueueIndex >= speechQueue.length) {
         finishSpeech();
         if (window.__lastSpeechCallback) {
@@ -841,19 +892,37 @@
       }
 
       window.__activeSpeechUtterance = utter;
+      const expectedIndex = currentQueueIndex;
 
-      utter.onend = () => {
+      const advance = () => {
+        clearTimeout(utterWatchdog);
+        if (!isSpeaking || currentQueueIndex !== expectedIndex) return;
         window.__activeSpeechUtterance = null;
         currentQueueIndex++;
-        speakNextChunk();
-      };
-      utter.onerror = (e) => {
-        window.__activeSpeechUtterance = null;
-        if (e.error !== 'canceled' && e.error !== 'interrupted') {
-          currentQueueIndex++;
+        if (IS_MOBILE_TTS) {
+          setTimeout(speakNextChunk, 60);
+        } else {
           speakNextChunk();
         }
       };
+
+      utter.onend = advance;
+      utter.onerror = (e) => {
+        clearTimeout(utterWatchdog);
+        window.__activeSpeechUtterance = null;
+        if (e.error !== 'canceled' && e.error !== 'interrupted') {
+          advance();
+        }
+      };
+
+      // Watchdog in case mobile Safari/Chrome silently drops onend
+      const maxWaitMs = Math.max(8000, Math.round((chunk.length * 400) / Math.max(0.5, currentRate)) + 4000);
+      utterWatchdog = setTimeout(() => {
+        if (isSpeaking && !isPaused && currentQueueIndex === expectedIndex) {
+          try { window.speechSynthesis.cancel(); } catch (err) {}
+          advance();
+        }
+      }, maxWaitMs);
 
       document.getElementById('audioSubStatus').textContent =
         `進度: ${currentQueueIndex + 1} / ${speechQueue.length} 句 ・ 「${chunk.substring(0, 24)}...」`;
@@ -863,6 +932,7 @@
 
     function cancelSpeechOnly() {
       clearInterval(heartbeatTimer);
+      clearTimeout(utterWatchdog);
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       window.__activeSpeechUtterance = null;
       isSpeaking = false;
@@ -872,14 +942,25 @@
     function togglePauseSpeech() {
       if (!('speechSynthesis' in window) || !isSpeaking) return;
       if (isPaused) {
-        window.speechSynthesis.resume();
         isPaused = false;
+        if (IS_MOBILE_TTS) {
+          // On mobile, resume() is unreliable; replay from current chunk cleanly
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          speakNextChunk();
+        } else {
+          window.speechSynthesis.resume();
+        }
         document.getElementById('btnPauseIcon').textContent = '⏸️';
         document.getElementById('btnPauseText').textContent = '暫停';
         document.getElementById('audioStatusIcon').textContent = '🔊';
       } else {
-        window.speechSynthesis.pause();
         isPaused = true;
+        clearTimeout(utterWatchdog);
+        if (IS_MOBILE_TTS) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        } else {
+          window.speechSynthesis.pause();
+        }
         document.getElementById('btnPauseIcon').textContent = '▶️';
         document.getElementById('btnPauseText').textContent = '繼續';
         document.getElementById('audioStatusIcon').textContent = '⏸️';
@@ -889,6 +970,7 @@
     function stopSpeech() {
       continuousChapterQueue = [];
       cancelSpeechOnly();
+      releaseWakeLock();
       document.getElementById('audioTrackTitle').textContent = '播放已停止';
       document.getElementById('audioSubStatus').textContent = '可隨時點擊任一章節重新開始朗讀';
       document.getElementById('audioStatusIcon').textContent = '🎧';
@@ -898,6 +980,8 @@
 
     function finishSpeech() {
       clearInterval(heartbeatTimer);
+      clearTimeout(utterWatchdog);
+      releaseWakeLock();
       isSpeaking = false;
       isPaused = false;
       document.getElementById('audioStatusIcon').textContent = '✅';
@@ -1689,7 +1773,7 @@
     }
 
 
-    // ================= FINANCE COLUMN & INVESTMENT LAB (v4.0) =================
+    // ================= FINANCE COLUMN & INVESTMENT LAB (v4.3) =================
     const portfolioBuckets = [
       { id: 'cash', label: '港元定期 / 貨幣基金', ret: 3.2, div: 3.2, pct: 10, color: 'bg-slate-500' },
       { id: 'bluechip', label: '傳統高息藍籌 (0005/0941/0002)', ret: 8.0, div: 5.8, pct: 25, color: 'bg-teal-500' },
