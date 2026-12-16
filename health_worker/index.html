@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="version" content="v0.4" />
+  <meta name="build-date" content="2026-12-16" />
+  <title>保健員證書學習及溫習系統 | YT063DS89</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 72px;
+    }
+
+    /* Login Gate */
+    #login-gate {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f766e 0%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .login-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.28);
+      text-align: center;
+    }
+    .login-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 14px;
+    }
+    .login-card h1 { font-size: 1.35rem; margin: 0 0 6px; color: #0f172a; }
+    .login-card p { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 20px; }
+    .login-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      letter-spacing: 3px;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+    .login-input:focus { border-color: var(--primary); }
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .login-btn:active { transform: scale(0.98); }
+    .login-error {
+      color: var(--danger);
+      font-size: 0.88rem;
+      margin-top: 10px;
+      min-height: 22px;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      padding: 16px 20px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+    .header-top {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title { font-size: 1.15rem; font-weight: 800; margin: 0; }
+    .brand-sub { font-size: 0.78rem; opacity: 0.88; margin: 2px 0 0; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .font-btn, .lock-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Top Nav Tabs */
+    .nav-bar {
+      max-width: 1100px;
+      margin: 12px auto 0;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: rgba(255,255,255,0.14);
+      color: #e2e8f0;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-teal { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-amber { background: var(--accent-light); color: #92400e; }
+    .badge-red { background: var(--danger-light); color: var(--danger); }
+    .badge-green { background: var(--success-light); color: #166534; }
+
+    /* Drive Resource Links */
+    .drive-list { display: flex; flex-direction: column; gap: 10px; }
+    .drive-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .drive-item:hover { background: var(--primary-light); border-color: var(--primary); }
+    .drive-item-info { display: flex; align-items: center; gap: 10px; }
+    .drive-icon { font-size: 1.35rem; }
+    .drive-name { font-weight: 700; font-size: 0.94rem; }
+    .drive-desc { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Grouping Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Search Input */
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      background: var(--surface);
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
+
+    /* Notes Accordion / Cards */
+    .note-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .note-block.exam-focus { border-left-color: var(--accent); }
+    .note-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .note-title { font-size: 1.02rem; font-weight: 800; color: #0f172a; margin: 0; }
+    .note-body ul, .note-body ol { margin: 6px 0; padding-left: 20px; }
+    .note-body li { margin-bottom: 5px; }
+    .highlight { background: #fef08a; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+    .tts-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Curriculum Tree */
+    .module-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .module-head {
+      padding: 14px 16px;
+      background: #f8fafc;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .module-body {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: none;
+      font-size: 0.92rem;
+    }
+    .module-card.open .module-body { display: block; }
+
+    /* Quiz Engine */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--primary); background: #f0fdfa; }
+    .quiz-option.correct { border-color: var(--success); background: var(--success-light); color: #14532d; font-weight: 700; }
+    .quiz-option.wrong { border-color: var(--danger); background: var(--danger-light); color: #7f1d1d; }
+    .explanation-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .action-btn.secondary { background: #475569; }
+    .action-btn.danger { background: var(--danger); }
+
+    /* Table responsive */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: var(--primary-dark); }
+
+    /* Large font mode for tablet/mobile comfort */
+    body.large-font { font-size: 18px; }
+    body.large-font .note-title { font-size: 1.18rem; }
+    body.large-font .quiz-option { font-size: 1.08rem; padding: 14px 16px; }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Gate (One-time Unlock) -->
+  <div id="login-gate">
+    <div class="login-card">
+      <div class="login-icon">🏥</div>
+      <h1>保健員證書學習系統</h1>
+      <p>課程編號：YT063DS89｜請輸入統一通行密碼解鎖</p>
+      <input type="password" id="pass-input" class="login-input" placeholder="請輸入通行密碼" autocomplete="current-password" maxlength="20" />
+      <button type="button" id="login-submit" class="login-btn">登入溫習系統</button>
+      <div id="login-error" class="login-error"></div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="brand-title">🏥 保健員證書學習與溫習系統</div>
+        <div class="brand-sub">YT063DS89｜仁愛堂專業培訓中心（元朗大棠路）</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="font-btn" id="toggle-font">字體放大</button>
+        <button type="button" class="lock-btn" id="lock-app">鎖定</button>
+      </div>
+    </div>
+    <nav class="nav-bar" id="main-nav">
+      <button type="button" class="nav-tab active" data-target="view-index">🏠 首頁與 Drive 索引</button>
+      <button type="button" class="nav-tab" data-target="view-focus">🎯 考試重點分組</button>
+      <button type="button" class="nav-tab" data-target="view-quiz">✍️ 智能測驗與錯題本</button>
+      <button type="button" class="nav-tab" data-target="view-curriculum">📚 課程完整大綱 (13單元)</button>
+      <button type="button" class="nav-tab" data-target="view-schedule">📅 日程與實習紅線</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- VIEW 1: INDEX & GOOGLE DRIVE HUB -->
+    <section id="view-index" class="view-section active">
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num" id="stat-mastered">0%</div>
+          <div class="stat-label">測驗掌握度</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-weak">0</div>
+          <div class="stat-label">待加強錯題數</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">12月19日</div>
+          <div class="stat-label">測驗(1) 單元 1,2,3,9,10</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">312 小時</div>
+          <div class="stat-label">總課時 (78節)</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>📂 Google Drive 保健員資料夾索引</span>
+            <span class="badge badge-teal">雲端直達</span>
+          </div>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+            點擊以下項目可直接開啟你 Google Drive《保健員證書》內的核心檔案與官方教材：
+          </p>
+          <div class="drive-list">
+            <a class="drive-item" href="https://drive.google.com/drive/folders/1uYEm5B9qqu5t0PAvmluPpKHSzhpHIswS" target="_blank" rel="noopener">
+              <div class="drive-item-info">
+                <span class="drive-icon">📁</span>
+                <div>
+                  <div class="drive-name">保健員證書（主資料夾）</div>
+                  <div class="drive-desc">ai-Jason &gt; 保健員證書 根目錄</div>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+            <a class="drive-item" href="https://docs.google.com/document/d/15afdZsl6C7sfOYvo6zJZ5WhoR4zX33kA18uU5SjHaw8/edit" target="_blank" rel="noopener">
+              <div class="drive-item-info">
+                <span class="drive-icon">📝</span>
+                <div>
+                  <div class="drive-name">課程總結及日常紀錄 (Google Doc)</div>
+                  <div class="drive-desc">行政守則、考試時間表、日常學習筆記</div>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+            <a class="drive-item" href="https://drive.google.com/drive/folders/1cJYxVcvB5HhC6H5gbTPRs6CHHB6zq9qj" target="_blank" rel="noopener">
+              <div class="drive-item-info">
+                <span class="drive-icon">📚</span>
+                <div>
+                  <div class="drive-name">官方內部 Notes（單元 1–13 及實務篇）</div>
+                  <div class="drive-desc">全套學員筆記 PDF、實務試評分標準及自修工作紙</div>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+            <a class="drive-item" href="https://drive.google.com/file/d/1fi64TMXzc2_rJilmLjlWxHxWM9RHVLZ_/view" target="_blank" rel="noopener">
+              <div class="drive-item-info">
+                <span class="drive-icon">🗓️</span>
+                <div>
+                  <div class="drive-name">課程日程表 (2026-12-10_time_table.pdf)</div>
+                  <div class="drive-desc">全期上課、停課、參觀實習及考試日期</div>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+            <a class="drive-item" href="https://drive.google.com/drive/folders/1I3mxpqx-U-cezU5R2Afjll0s5rdZrcLK" target="_blank" rel="noopener">
+              <div class="drive-item-info">
+                <span class="drive-icon">🌐</span>
+                <div>
+                  <div class="drive-name">html 網頁系統及 backup 資料夾</div>
+                  <div class="drive-desc">存放本溫習系統檔案及歷史版本備份</div>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+            <a class="drive-item" href="https://lms.erb.org" target="_blank" rel="noopener">
+              <div class="drive-item-info">
+                <span class="drive-icon">💻</span>
+                <div>
+                  <div class="drive-name">ERB 網上學習平台 (OLP)</div>
+                  <div class="drive-desc">登入帳號：s26120961｜申請編號：AYT2621948</div>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🚀 快速溫習入口（按考核分組）</span>
+            <span class="badge badge-amber">持續擴充</span>
+          </div>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+            針對不同階段的測驗與實務試進行分組溫習，點擊直接跳轉至對應重點：
+          </p>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button type="button" class="drive-item" style="width:100%; text-align:left; cursor:pointer;" data-jump="test1">
+              <div class="drive-item-info">
+                <span class="drive-icon">🔥</span>
+                <div>
+                  <div class="drive-name">【測驗 1 重點專區】12月19日（星期六）</div>
+                  <div class="drive-desc">涵蓋單元 1、2、3、9、10 阿sir劃重點筆記（MC＋短問答＋長問答）</div>
+                </div>
+              </div>
+              <span class="badge badge-red">本週六考</span>
+            </button>
+
+            <button type="button" class="drive-item" style="width:100%; text-align:left; cursor:pointer;" data-jump="practical_core">
+              <div class="drive-item-info">
+                <span class="drive-icon">🩺</span>
+                <div>
+                  <div class="drive-name">【實務試必考題】生命表徵 &amp; 藥物三核五對</div>
+                  <div class="drive-desc">實務篇 6 &amp; 7 核心「★」安全步驟與正常數值</div>
+                </div>
+              </div>
+              <span class="badge badge-teal">必考題</span>
+            </button>
+
+            <button type="button" class="drive-item" style="width:100%; text-align:left; cursor:pointer;" data-jump="anatomy">
+              <div class="drive-item-info">
+                <span class="drive-icon">🫀</span>
+                <div>
+                  <div class="drive-name">【人體結構與功能精要】循環／神經／消化／泌尿</div>
+                  <div class="drive-desc">左二右三心瓣流程、血管分類、血液組成與內分泌</div>
+                </div>
+              </div>
+              <span class="badge badge-teal">高頻選擇題</span>
+            </button>
+
+            <button type="button" class="drive-item" style="width:100%; text-align:left; cursor:pointer;" id="btn-go-quiz">
+              <div class="drive-item-info">
+                <span class="drive-icon">🎯</span>
+                <div>
+                  <div class="drive-name">【智能小測驗 &amp; 錯題特訓】</div>
+                  <div class="drive-desc">即時批改 MC、查看長短問答標準要點、自動收集弱項錯題</div>
+                </div>
+              </div>
+              <span class="badge badge-green">立即操練</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EXAM FOCUS GROUPING -->
+    <section id="view-focus" class="view-section">
+      <div class="card">
+        <div class="card-title">
+          <span>🎯 考試重點分組溫習（Tablet / 手機閱讀模式）</span>
+          <button type="button" class="tts-btn" id="read-all-notes">🔊 粵語朗讀本頁重點</button>
+        </div>
+        <div class="filter-bar" id="group-filters">
+          <button type="button" class="filter-pill active" data-group="test1">🔥 測驗(1) 12月19日 [單元1,2,3,9,10]</button>
+          <button type="button" class="filter-pill" data-group="unit1">單元(一) 行業與法例</button>
+          <button type="button" class="filter-pill" data-group="unit2">單元(二) 長者基礎與適應</button>
+          <button type="button" class="filter-pill" data-group="unit3">單元(三) 護理程序與人體結構</button>
+          <button type="button" class="filter-pill" data-group="unit9">單元(九) 營養與吞嚥</button>
+          <button type="button" class="filter-pill" data-group="unit10">單元(十) 藥物認識與三核五對</button>
+          <button type="button" class="filter-pill" data-group="long_qa">📝 長短問答必背專區</button>
+        </div>
+        <input type="text" id="note-search" class="search-box" placeholder="🔍 輸入關鍵字搜尋重點（例如：三核五對、安多酚、左2右3、特別事故、pH值...）" />
+        <div id="notes-container"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: QUIZ & WEAKNESS TRACKER -->
+    <section id="view-quiz" class="view-section">
+      <div class="card">
+        <div class="card-title">
+          <span>✍️ 智能練習測驗與弱項追蹤</span>
+          <span class="badge badge-teal" id="quiz-progress-badge">題庫共 20 題</span>
+        </div>
+        <div class="filter-bar" id="quiz-mode-filters">
+          <button type="button" class="filter-pill active" data-qmode="test1">測驗(1) 綜合模擬 (全部)</button>
+          <button type="button" class="filter-pill" data-qmode="weak">⚠️ 只操練我的弱項/錯題 (<span id="weak-count-pill">0</span>)</button>
+          <button type="button" class="filter-pill" data-qmode="unit1_2">單元 1 &amp; 2 專項</button>
+          <button type="button" class="filter-pill" data-qmode="unit3">單元 3 人體與護理專項</button>
+          <button type="button" class="filter-pill" data-qmode="unit9_10">單元 9 &amp; 10 飲食與藥物專項</button>
+        </div>
+        <div id="quiz-arena"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📊 各單元弱項診斷分析（自動記錄答錯題目）</span>
+          <button type="button" class="font-btn" style="color:var(--danger); border-color:var(--danger);" id="reset-stats-btn">重設練習紀錄</button>
+        </div>
+        <div id="weakness-dashboard"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: COMPLETE 13-MODULE CURRICULUM -->
+    <section id="view-curriculum" class="view-section">
+      <div class="card">
+        <div class="card-title">
+          <span>📚 保健員證書完整課程架構（單元一至十三）</span>
+          <span class="badge badge-teal">全書 578 頁索引</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
+          方便隨時查閱整個課程的學習藍圖與各單元章節頁數，點擊單元展開詳細目錄：
+        </p>
+        <div id="curriculum-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: SCHEDULE & COMPLIANCE -->
+    <section id="view-schedule" class="view-section">
+      <div class="card">
+        <div class="card-title">
+          <span>⚠️ 社署及 ERB 畢業紅線提醒</span>
+          <span class="badge badge-red">務必遵守</span>
+        </div>
+        <ul style="margin:0; padding-left:20px; font-size:0.92rem;">
+          <li><strong>整體出席率</strong>：須達 <span class="highlight">80% 或以上</span>（全期 78 節，最多缺席約 15 節）；不足 60% 會被停權一年。</li>
+          <li><strong>社署硬性規定</strong>：<strong>單元一至二</strong>出席率須達 <span class="highlight">90% 或以上</span>；<strong>單元五（參觀實習）</strong>須達 <span class="highlight">100% 出席</span>。</li>
+          <li><strong>遲到早退扣減</strong>：每節累積遲到／早退 15–29 分鐘，每 3 次當缺課 1 節；達 30 分鐘或以上直接當缺課 1 節。</li>
+          <li><strong>服裝儀容</strong>：有袖上衣、長褲、平底運動鞋、棉質襪；不可留長指甲或塗甲油；<strong>不可配戴任何飾物（包括手錶、戒指）</strong>。</li>
+          <li><strong>證書領取</strong>：完班日起計 5 星期後領取，只保存 1 年。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📅 重要考核及 100% 參觀實習時間表</span>
+          <span class="badge badge-amber">課室更動：1月21日起轉503室</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>時間</th>
+                <th>項目</th>
+                <th>地點 / 備註</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>2026-12-19 (六)</strong></td><td>全日 9:00–6:00</td><td><span class="badge badge-red">測驗 (1)</span></td><td>502室（範圍：單元 1, 2, 3, 9, 10）</td></tr>
+              <tr><td><strong>2027-01-02 (六)</strong></td><td>下午 2:00–6:00</td><td><span class="badge badge-amber">測驗 (2)</span></td><td>502室（吳尚源導師）</td></tr>
+              <tr><td><strong>2027-01-06 (三)</strong></td><td>全日 9:00–6:00</td><td><span class="badge badge-red">實務試 II（感染控制）</span></td><td>502室（等待室：503室）</td></tr>
+              <tr><td><strong>2027-01-21 (四)</strong></td><td>上午 9:00–1:00</td><td><span class="badge badge-red">實務試 I（抽籤題）</span></td><td>503室（等待室：502室）</td></tr>
+              <tr><td><strong>2027-01-25 (一)</strong></td><td>全日 9:00–6:00</td><td>個人素養筆試</td><td>503室（李愛娟導師）</td></tr>
+              <tr><td><strong>2027-01-27 (三)</strong></td><td>全日 9:00–6:00</td><td>求職技巧筆試</td><td>503室（李愛娟導師）</td></tr>
+              <tr><td><strong>2027-01-29 (五)</strong></td><td>全日 9:00–6:00</td><td>小組簡報及模擬面試</td><td>503室（等待室：501室）</td></tr>
+              <tr><td><strong>2027-02-02 (二)</strong></td><td>全日 9:00–6:00</td><td><span class="badge badge-red">實務試 III（意外處理）</span></td><td>503室（等待室：502室）</td></tr>
+              <tr><td><strong>2027-02-03 – 02-15</strong></td><td>停課期間</td><td>農曆新年假期停課</td><td>—</td></tr>
+              <tr><td><strong>2027-02-27 (六)</strong></td><td>下午 2:00–6:00</td><td><span class="badge badge-teal">(五) 參觀實習（必出席100%）</span></td><td>503室（上午為實務試練習）</td></tr>
+              <tr><td><strong>2027-03-13 (六)</strong></td><td>上午 9:00–1:00</td><td><span class="badge badge-red">聖約翰急救考試</span></td><td>502室（不計入課程時數）</td></tr>
+              <tr><td><strong>2027-03-17, 18, 22, 23, 24</strong></td><td>全日 9:00–6:00</td><td><span class="badge badge-teal">(五) 院舍參觀實習（必出席100%）</span></td><td>共5日院舍實習（地點另行通知）</td></tr>
+              <tr><td><strong>2027-03-31 (三)</strong></td><td>上午 11:00–1:00</td><td><span class="badge badge-red">期末筆試</span></td><td>503室（9:00–11:00實務練習）</td></tr>
+              <tr><td><strong>2027-04-06 (二)</strong></td><td>全日 9:00–6:00</td><td><span class="badge badge-red">期末實務試（必考題）</span></td><td>503室：生命表徵、藥物處理</td></tr>
+              <tr><td><strong>2027-04-07 (三)</strong></td><td>上午 9:00–1:00</td><td><span class="badge badge-red">期末實務試（抽籤題）</span></td><td>503室（等待室：301室）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>保健員證書學習及溫習系統｜專為手機及平板溫習設計</div>
+    <span class="footer-version" style="font-size:0.75rem; color:#86868b;">Version: v0.4 (Build 20261216)</span>
+  </footer>
+
+  <script>
+    console.log("%c Project Version %c v0.4 [2026-12-16] ", "background:#0f766e;color:#fff;padding:2px 6px;border-radius:3px 0 0 3px;", "background:#0f172a;color:#5eead4;padding:2px 6px;border-radius:0 3px 3px 0;");
+
+    // ==========================================
+    // 1. ONE-TIME LOGIN GATE (SAFE STORAGE WRAPPER)
+    // ==========================================
+    var PASS_CODE = "9981";
+    var STORAGE_AUTH_KEY = "hw_study_unlocked_v1";
+    var memoryUnlocked = false;
+
+    function getStoredAuth() {
+      if (memoryUnlocked) return true;
+      try {
+        return window.localStorage.getItem(STORAGE_AUTH_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setStoredAuth(val) {
+      memoryUnlocked = val;
+      try {
+        if (val) {
+          window.localStorage.setItem(STORAGE_AUTH_KEY, "true");
+        } else {
+          window.localStorage.removeItem(STORAGE_AUTH_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function checkAuth() {
+      var gate = document.getElementById("login-gate");
+      if (getStoredAuth()) {
+        gate.style.display = "none";
+      } else {
+        gate.style.display = "flex";
+      }
+    }
+
+    function attemptLogin() {
+      var input = document.getElementById("pass-input");
+      var err = document.getElementById("login-error");
+      if (input.value.trim() === PASS_CODE) {
+        setStoredAuth(true);
+        document.getElementById("login-gate").style.display = "none";
+        err.textContent = "";
+      } else {
+        err.textContent = "⚠️ 通行密碼不正確，請重新輸入。";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    document.getElementById("login-submit").addEventListener("click", attemptLogin);
+    document.getElementById("pass-input").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") attemptLogin();
+    });
+    document.getElementById("lock-app").addEventListener("click", function() {
+      setStoredAuth(false);
+      document.getElementById("pass-input").value = "";
+      checkAuth();
+    });
+
+    // Font size toggle
+    document.getElementById("toggle-font").addEventListener("click", function() {
+      document.body.classList.toggle("large-font");
+      this.textContent = document.body.classList.contains("large-font") ? "標準字體" : "字體放大";
+    });
+
+    // ==========================================
+    // 2. EMBEDDED SEED DATA (RESILIENT OFFLINE/ONLINE)
+    // ==========================================
+    var STUDY_NOTES = [
+      {
+        id: "n1_policy",
+        groups: ["test1", "unit1"],
+        unit: "單元（一）課程及行業介紹",
+        title: "1.2–1.3 安老服務政策目標、社區老人評估小組與資助長期護理服務",
+        isExamFocus: true,
+        speechText: "單元一重點：社區老人評估小組服務是由醫院管理局提供。安老服務目標以老有所屬和持續照顧為基本主導原則。受政府資助的長期護理服務分為兩大類：社區照顧服務包括綜合家居照顧服務、改善家居及社區照顧服務、長者日間護理中心；住宿照顧服務包括安老院、護理安老院同埋護養院。",
+        html: '<ul>' +
+          '<li><strong>社區老人評估小組（CGAT）</strong>：由<span class="highlight">醫院管理局</span>提供，透過外展服務為院舍長者提供全面評估、治理及職員培訓。</li>' +
+          '<li><strong>安老服務目標</strong>：以「<span class="highlight">老有所屬</span>」和「<span class="highlight">持續照顧</span>」為基本主導原則，達至「老有所養、老有所屬、老有所為」。</li>' +
+          '<li><strong>受政府資助的長期護理服務（兩大類）</strong>：<ul>' +
+            '<li><strong>社區照顧服務</strong>：(1) 綜合家居照顧服務、(2) 改善家居及社區照顧服務、(3) 長者日間護理中心／單位。</li>' +
+            '<li><strong>住宿照顧服務</strong>：(1) 安老院（2003年1月1日前申請）、(2) 護理安老院、(3) 護養院。</li>' +
+          '</ul></li>' +
+          '<li><strong>特別事故呈報</strong>：發生特別事故須於事件發生後 <span class="highlight">3 個曆日（包括公眾假期）內</span>向社署提交《安老院特別事故報告》。</li>' +
+        '</ul>'
+      },
+      {
+        id: "n1_duties",
+        groups: ["test1", "unit1", "long_qa"],
+        unit: "單元（一）課程及行業介紹",
+        title: "1.4 保健員的職責（1 至 10 項）及申請註冊條件（問答必背）",
+        isExamFocus: true,
+        speechText: "保健員職責一至十項包括：定期為住客進行健康檢查並記錄、妥善保存健康記錄、與到診醫生合作、與監護人及家屬溝通、按醫囑協助安全使用藥物、設計餐單及協助管餵、協助簡單運動、處理傷口或壓瘡敷藥、發生意外時提供基本急救，以及指導護理員基本護理知識與儀器使用。申請註冊的首要條件是完成一項社會福利署署長批准的訓練課程。",
+        html: '<p><strong>申請註冊為保健員的首要條件（第一項）</strong>：<span class="highlight">完成一項社會福利署署長批准的訓練課程</span>（註冊有效期不超過 5 年）。</p>' +
+          '<p><strong>保健員十大職責（1–10項）</strong>：</p>' +
+          '<ol>' +
+            '<li>定期為住客進行健康檢查和記錄健康狀況（血壓、脈搏、體溫、排泄和情緒變化等），及早發現疾病；</li>' +
+            '<li>妥善保存和適時更新住客的健康記錄（病歷、治療計劃、藥物、覆診及住院詳情）；</li>' +
+            '<li>與到診醫生及醫護人員保持緊密合作，跟進保健照顧計劃；</li>' +
+            '<li>與住客的監護人／保證人／家人／親屬保持溝通，適時通報健康情況；</li>' +
+            '<li>按醫囑協助住客安全地使用藥物；</li>' +
+            '<li>按需要設計餐單和協助住客使用餵食管進食；</li>' +
+            '<li>協助住客進行簡單的運動；</li>' +
+            '<li>為住客處理傷口或壓力性損傷（壓瘡）敷藥；</li>' +
+            '<li>當發生意外或緊急事故時，為住客提供基本急救；</li>' +
+            '<li>指導護理員有關健康護理的基本知識、日常起居照顧、使用簡單醫療儀器及消毒用具、填寫工作記錄冊等。</li>' +
+          '</ol>'
+      },
+      {
+        id: "n2_who_maslow",
+        groups: ["test1", "unit2", "unit3"],
+        unit: "單元（二）&（三）健康概念與人類需求",
+        title: "2.1 WHO 全人健康四大範疇 & 馬斯洛（Maslow）人類需求五個層次",
+        isExamFocus: true,
+        speechText: "世界衛生組織全人健康包含四大範疇：生理、心理、社交及靈性。心理學家馬斯洛歸納的人類需求五個層次，由低至高依次為：第一生理需求、第二安全需求、第三社會需求、第四自我地位及自尊、第五自我實現。",
+        html: '<ul>' +
+          '<li><strong>WHO 全人健康四大範疇</strong>：<span class="highlight">生理</span>（器官機能正常）、<span class="highlight">心理</span>（精神情緒穩定）、<span class="highlight">社交</span>（融入人群維持良好關係）、<span class="highlight">靈性</span>（找到人生意義與價值）。</li>' +
+          '<li><strong>馬斯洛（Maslow）人類需求五個層次（由低至高，決定護理優先次序）</strong>：<ol>' +
+            '<li><strong>生理需求</strong>（食物、水、空氣、性 — 層次最低，最優先滿足）</li>' +
+            '<li><strong>安全需求</strong>（人身安全、生活穩定、免於疾病威脅）</li>' +
+            '<li><strong>社會需求</strong>（愛情、友誼與隸屬關係）</li>' +
+            '<li><strong>自我地位及自尊</strong>（成就感與渴望他人認同）</li>' +
+            '<li><strong>自我實現</strong>（實現理想與發揮潛能）</li>' +
+          '</ol></li>' +
+        '</ul>'
+      },
+      {
+        id: "n2_aging_exercise",
+        groups: ["test1", "unit2"],
+        unit: "單元（二）長者護理的基礎知識",
+        title: "2.2–2.3 筋骨肌肉老化（a項）、第46頁運動分泌安多酚、高血壓與關節炎 (RA/OA)",
+        isExamFocus: true,
+        speechText: "筋骨肌肉老化a項包括關節痛楚、脊柱向前彎、肌肉及平衡力下降容易跌倒。第46頁第六點，適量運動時腦部會分泌安多酚，使人愉快、消除焦慮和抑鬱，亦是天然止痛劑。高血壓定義為靜止收縮壓持續大於或等於140，舒張壓持續大於或等於90。第49頁類風濕關節炎RA呈對稱性及清晨僵硬；骨關節炎OA為軟骨退化磨損及長出骨刺。",
+        html: '<ul>' +
+          '<li><strong>筋骨肌肉老化轉變（a 項）</strong>：(a) 關節痛楚（尤其過重者膝關節）；(b) 脊柱向前彎；(c) 肌肉及平衡力下降，容易失去平衡跌倒。</li>' +
+          '<li><strong>第 46 頁第（6）點適量運動</strong>：運動時腦部會分泌<span class="highlight">安多酚（Endorphins）</span>，使人有愉快感覺，驅除焦慮和抑鬱，並且是一種<span class="highlight">天然止痛劑</span>，減少對疼痛的知覺。</li>' +
+          '<li><strong>高血壓定義及病徵</strong>：<ul>' +
+            '<li><strong>定義</strong>：靜止狀態下，收縮壓持續 <span class="highlight">&ge; 140 mmHg</span>，舒張壓持續 <span class="highlight">&ge; 90 mmHg</span>。</li>' +
+            '<li><strong>病徵</strong>：大部份無徵狀（無形殺手）；小部份頭痛、暈眩、視線不清、耳鳴、疲倦；嚴重者流鼻血、噁心嘔吐、抽搐昏迷。</li>' +
+          '</ul></li>' +
+          '<li><strong>第 49 頁類風濕關節炎（RA）vs 骨關節炎（OA）</strong>：<ul>' +
+            '<li><strong>類風濕性關節炎（RA）</strong>：自身免疫攻擊滑膜（女性多3–5倍），呈<span class="highlight">對稱性紅腫熱痛</span>、手指「天鵝頸變形」、<span class="highlight">清晨睡醒特別僵硬</span>。</li>' +
+            '<li><strong>骨關節炎（OA）</strong>：局部關節軟骨退化磨損、邊緣長骨刺，關節疼痛僵硬腫脹、活動受限。</li>' +
+          '</ul></li>' +
+        '</ul>'
+      },
+      {
+        id: "n2_mental_adapt",
+        groups: ["test1", "unit2", "long_qa"],
+        unit: "單元（二）長者護理的基礎知識",
+        title: "2.3–2.4 抑鬱症與焦慮症病徵、第53頁適應院舍生活困難及協助方法（長問答大熱）",
+        isExamFocus: true,
+        speechText: "抑鬱症病徵包括情緒低落、失去興趣、無助絕望、疲倦失眠、過份自責甚至有自殺傾向。焦慮症病徵包括心跳加速、頭暈、口乾、出汗、肌肉繃緊、坐立不安。第53頁適應院舍困難包括難依從定時作息及紀律生活、與不同背景院友共同生活產生磨擦。協助方法包括安排實地參觀、鼓勵帶同適量個人物品加強歸屬感。",
+        html: '<ul>' +
+          '<li><strong>抑鬱症病徵</strong>：情緒低落、對嗜好失去興趣、悲觀無助罪惡感；身體疲倦、食慾及睡眠困擾；思想難集中、過份自責自貶、<span class="highlight">有自殺傾向</span>；行為孤僻反應緩慢。</li>' +
+          '<li><strong>焦慮症病徵</strong>：脈搏心跳加速、頭暈、口乾、出汗、肌肉繃緊、身體麻痺感、緊張擔心、煩躁、坐立不安、注意力難集中。</li>' +
+          '<li><strong>第 53 頁適應院舍生活常見困難和轉變（長問答）</strong>：<ol>' +
+            '<li>習慣自主生活，<span class="highlight">難依從院舍定時作息及講求紀律的生活</span>；</li>' +
+            '<li>需改變個人生活習慣，無法掌握日後生活而覺失去意義；</li>' +
+            '<li><span class="highlight">與不同背景的院友共同生活，有機會產生衝突和磨擦</span>；</li>' +
+            '<li>受傳統「養兒防老」觀念影響，誤以為遭兒女拋棄；</li>' +
+            '<li>認知障礙或精神健康影響自理能力，自我評價降低；</li>' +
+            '<li>事前未得充分資訊，對院舍存有誤解。</li>' +
+          '</ol></li>' +
+          '<li><strong>如何協助長者適應院舍生活</strong>：入院前安排家人陪同<span class="highlight">實地參觀</span>；提供私人空間，<span class="highlight">鼓勵長者帶同適量個人物品</span>（相片、慣用杯子等）以<span class="highlight">加強歸屬感</span>；安排親友探訪、固定員工耐心溝通及保障私隱。</li>' +
+        '</ul>'
+      },
+      {
+        id: "n3_process_care",
+        groups: ["test1", "unit3", "practical_core", "long_qa"],
+        unit: "單元（三）基礎護理技巧",
+        title: "3.1–3.2 護理程序五步驟、計劃五原則、第70頁口腔護理及第74頁沐浴水溫程序",
+        isExamFocus: true,
+        speechText: "護理程序五個步驟必須按順序：評估、診斷、計劃、執行、檢討。護理計劃五原則：一致性、時效性、個別性、可行性、可測量性。第70頁口腔護理目的包括保持衛生、除去口臭、防止口腔成為傳染源、增進食慾、預防黏膜潰瘍及增強自信。第74頁沐浴程序，手持花灑先冷水後熱水，水溫大約40度，先由護理人員用手試水溫。",
+        html: '<ul>' +
+          '<li><strong>護理程序五個步驟（必須按順序）</strong>：<span class="highlight">評估 → 診斷 → 計劃 → 執行（措施） → 檢討（評價）</span>。</li>' +
+          '<li><strong>評估技巧（b 項生理方面溝通）</strong>：聽覺退化者提高音量、減慢語速、確認配戴助聽器、用圖片／文字；視覺退化者保持眼神接觸、配合表情。</li>' +
+          '<li><strong>護理計劃五原則</strong>：<span class="highlight">一致性、時效性、個別性、可行性、可測量性</span>。</li>' +
+          '<li><strong>第 70 頁口腔護理目的</strong>：保持個人衛生、除去口臭異味及食物殘渣、防止口腔形成傳染源頭、增進食慾、保持口腔黏膜及嘴唇完整防潰瘍、增強自信心與形象。</li>' +
+          '<li><strong>特別需要口腔護理的病人</strong>：失去知覺者、不可用口進食者、脫水者、厭食者、人工管道餵飼者、患口疾者、用口呼吸者、健康不佳者、不能自助者。</li>' +
+          '<li><strong>第 74 頁沐浴（淋浴）程序</strong>：手持花灑，<span class="highlight">先冷水、後熱水</span>（關水先關熱水後關冷水）；水溫<span class="highlight">大約 40°C</span>（高血壓／心臟病宜 37–38°C）；護理人員先用手試水溫，再請長者用手試水溫。</li>' +
+          '<li><strong>3.4 主觀觀察定義</strong>：依靠觀察者的主觀判斷，以找出病人的異常現象，作出適當的處理。</li>' +
+        '</ul>'
+      },
+      {
+        id: "n3_anatomy",
+        groups: ["test1", "unit3", "anatomy"],
+        unit: "單元（三）人體結構及功能（第79–90頁）",
+        title: "3.3 八大生理系統、血管血液（第82頁）及心循環「左二右三」全攻略",
+        isExamFocus: true,
+        speechText: "第79頁神經系統包括中樞神經、周圍神經（12對腦神經及31對脊神經）同自主神經。內分泌系統包括腦垂腺、甲狀腺、副甲狀腺、腎上腺、胰臟、睪丸和卵巢。感覺器官包括眼、耳、鼻、舌。動脈將高含氧血送出心臟，除了肺動脈；靜脈將低含氧血送回心臟，除了肺靜脈；微血管介於兩者之間進行物質交換。第82頁血液包括紅血球、白血球及血小板，血小板幫助血液凝結及傷口癒合。心瓣口訣左二右三。",
+        html: '<ul>' +
+          '<li><strong>第 79 頁神經系統</strong>：(1) <strong>中樞神經</strong>（腦及脊髓）；(2) <strong>周圍神經</strong>（12對腦神經及31對脊神經）；(3) <strong>自主神經</strong>（交感神經及副交感神經）。</li>' +
+          '<li><strong>內分泌系統</strong>：<span class="highlight">腦垂腺、甲狀腺、副甲狀腺、腎上腺、胰臟、睪丸和卵巢</span>。</li>' +
+          '<li><strong>感覺器官（b 項）</strong>：<span class="highlight">眼、耳、鼻、舌</span>。</li>' +
+          '<li><strong>血管與第 82 頁血液組成</strong>：<ul>' +
+            '<li><strong>動脈</strong>：將高含氧血送出心臟的血管（<span class="highlight">除了肺動脈</span>）。</li>' +
+            '<li><strong>靜脈</strong>：將低含氧血送回心臟的血管（<span class="highlight">除了肺靜脈</span>）。</li>' +
+            '<li><strong>微血管（微絲血管）</strong>：介於動脈和靜脈之間，負責血液與細胞間的物質交換。</li>' +
+            '<li><strong>血液組成（第82頁）</strong>：血漿（55%）及血細胞（45%），包括紅血球（攜氧）、白血球（免疫）及<span class="highlight">血小板（幫助血液凝結及傷口癒合）</span>。</li>' +
+          '</ul></li>' +
+          '<li><strong>心瓣口訣「左二右三」與循環流程</strong>：<ul>' +
+            '<li><strong>肺循環</strong>：大靜脈 &rarr; 右心房 &rarr; <span class="highlight">三尖瓣（右3）</span> &rarr; 右心室 &rarr; 肺動脈瓣 &rarr; 肺動脈 &rarr; 肺部氣體交換 &rarr; 肺靜脈 &rarr; 左心房。</li>' +
+            '<li><strong>體循環</strong>：左心房 &rarr; <span class="highlight">二尖瓣（左2）</span> &rarr; 左心室 &rarr; 主動脈瓣 &rarr; 主動脈 &rarr; 身體各器官。</li>' +
+          '</ul></li>' +
+          '<li><strong>其餘六大系統必背結構與功能</strong>：<ul>' +
+            '<li><strong>呼吸系統（b項）</strong>：呼吸道（鼻腔、咽、喉、氣管、各級支氣管）及進行氣體交換的肺（左二右三葉）。</li>' +
+            '<li><strong>骨骼系統（a項功能）</strong>：支持身體、保護內臟、肌肉附著以運動、製造血液、貯存鈣和磷質。</li>' +
+            '<li><strong>消化系統（b項）</strong>：口腔、咽、食道、胃、小腸（十二指腸、空腸、迴腸）、大腸（盲腸、闌尾、結腸、直腸）及肛門。</li>' +
+            '<li><strong>泌尿系統（a及b）</strong>：包括<span class="highlight">腎臟、輸尿管、膀胱及尿道</span>；功能為製造及排出尿液、排出代謝廢物、調節水份及電解質平衡。</li>' +
+            '<li><strong>生殖系統（a,b,c）</strong>：產生生殖細胞、繁殖後代及分泌性激素；女性包括外生殖器、內生殖器（陰道、子宮、輸卵管、卵巢）及乳腺；男性包括陰莖、陰囊、睪丸、副睪丸、輸精管、精囊、前列腺及尿道。</li>' +
+            '<li><strong>皮膚系統功用</strong>：保護功能、調節體溫、感覺功能、分泌及排泄功能、形成維生素 D、免疫功能及色素形成。</li>' +
+          '</ul></li>' +
+        '</ul>'
+      },
+      {
+        id: "n9_nutrition",
+        groups: ["test1", "unit9"],
+        unit: "單元（九）營養及飲食",
+        title: "9.1 健康飲食原則（A–F）、9.3 長者常見進食問題（A–G）、併發症及輔助工具",
+        isExamFocus: true,
+        speechText: "單元九健康飲食原則A至F：飲食均衡、少吃鹽糖脂肪、多吃高纖維食物、日日2加3即兩份水果三份蔬菜、適量維生素礦物質、避免過量膽固醇。9.3長者常見進食問題A至G包括吞嚥動作疲弱、口腔儲有食物渣滓、頭部不能維持挺直、上肢關節僵硬或協調失衡、認知障礙忘記進食技巧及情緒低落。吞嚥困難併發症包括吸入性肺炎、氣道阻塞、營養不良、缺水及體重下降。",
+        html: '<ul>' +
+          '<li><strong>健康飲食原則（A 至 F 項）</strong>：(A) 飲食均衡；(B) 少吃鹽、糖、脂肪；(C) 多吃高纖維食物（蔬果、全麥穀類）；(D) 日日「2加3」（最少2份水果及3份蔬菜）；(E) 適量攝取維生素及礦物質；(F) 避免吃過量含膽固醇食物。</li>' +
+          '<li><strong>9.3 長者常見進食問題（A 至 G 項）</strong>：(A) 吞嚥動作疲弱；(B) 口腔內儲有食物渣滓；(C) 頭部不能維持挺直；(D) 上肢關節僵硬或疼痛難協調；(E) 上肢活動協調失衡；(F) 患認知障礙症忘了進食技巧；(G) 情緒低落影響食慾。</li>' +
+          '<li><strong>吞嚥困難常見併發症</strong>：<span class="highlight">吸入性肺炎、氣道阻塞（哽嚥）、營養不良、缺水、體重下降</span>。</li>' +
+          '<li><strong>輔助吞嚥工具及用品</strong>：<ul>' +
+            '<li><strong>特別餐具</strong>：小匙、柄匙／軟匙、加厚手柄食具、有角度手柄食具、<span class="highlight">斜口杯</span>（減少頭部後仰）、有蓋吸啜杯、單向吸管、<span class="highlight">高低碟</span>（方便單手舀食物）、夾式筷子、防滑墊。</li>' +
+            '<li><strong>凝固粉</strong>：按言語治療師指示調校流質濃稠度（約 200ml 清澈流質同向攪拌 20 秒靜置 1 分鐘），<span class="highlight">不可預先調校大量待用</span>。</li>' +
+          '</ul></li>' +
+        '</ul>'
+      },
+      {
+        id: "n10_drugs",
+        groups: ["test1", "unit10", "practical_core", "long_qa"],
+        unit: "單元（十）藥物認識",
+        title: "10.2 存放藥物規定（A–H）及派藥「三核五對」與注意事項（長問答＋實務必考）",
+        isExamFocus: true,
+        speechText: "單元十存放藥物總則：除非標籤特別註明需存放於雪櫃內，而儲藥雪櫃溫度要維持在攝氏2至8度，否則藥物應存放在室溫約25度左右。三核是指：第一從藥櫃取出藥瓶時核對；第二從藥瓶取出藥物前核對；第三把藥瓶蓋好放回藥櫃前核對。五對是指：病人對、藥物對、劑量對、時間對、途徑對。",
+        html: '<ul>' +
+          '<li><strong>存放藥物總則</strong>：除非標籤特別註明需存放於雪櫃（儲藥雪櫃溫度維持在 <span class="highlight">2–8°C</span>，切勿放冰格），否則藥物應儲存於室溫約 <span class="highlight">25°C 左右</span>。</li>' +
+          '<li><strong>存放守則（A 至 H 項）</strong>：(A) 乾燥陰涼避陽光；(B) 藥櫃必須上鎖，鑰匙由專責員工保管；(C) 藥櫃只存藥物不放雜物；(D) 未使用前不可預先拆開包裝；(E) 口服及外用藥物分開存放；(F) 設可上鎖藥物專用雪櫃；(G) 過期藥物向上級報告並適當銷毀；(H) 長者自行保管藥物須先評估、獲家人及醫生簽署同意並設上鎖存放處。</li>' +
+          '<li><strong>三核（三個核對時間點 — 長問答必背）</strong>：<ol>' +
+            '<li><strong>一核</strong>：從藥櫃／藥車取出藥袋或藥瓶時，準備藥物前核對標籤與給藥記錄表；</li>' +
+            '<li><strong>二核</strong>：從藥袋或藥瓶取出藥物前，再次核對給藥記錄表；</li>' +
+            '<li><strong>三核</strong>：把藥袋封口或藥瓶蓋好後，放回藥櫃前進行第三次核對。</li>' +
+          '</ol></li>' +
+          '<li><strong>五對（Five Rights）</strong>：<span class="highlight">病人對、藥物對、劑量對、時間對、途徑對</span>。</li>' +
+          '<li><strong>備藥與派藥核心注意事項</strong>：先洗手、專心不交談；<strong>逐一替長者備藥</strong>；切勿預先壓碎藥物；藥水先搖勻，<span class="highlight">倒出過多藥水必須丟棄，不可倒回藥瓶</span>；核對床頭牌及牌板；<strong>親眼確認完全吞服</strong>，不可放檯面或由他人代傳；即時簽署並鎖好藥車。</li>' +
+        '</ul>'
+      }
+    ];
+
+    var QUIZ_BANK = [
+      {
+        id: "q1",
+        cat: "unit1_2",
+        catLabel: "單元(一) 行業與法例",
+        q: "「社區老人評估小組（CGAT）」服務是由哪一個機構提供，透過外展服務為院舍長者提供全面評估及治理？",
+        options: ["社會福利署", "醫院管理局", "衞生署長者健康服務", "勞工處"],
+        ans: 1,
+        exp: "單元（一）重點：社區老人評估小組服務是由「醫院管理局」提供。"
+      },
+      {
+        id: "q2",
+        cat: "unit1_2",
+        catLabel: "單元(一) 行業與法例",
+        q: "香港政府的安老服務政策目標，是以哪兩個概念作為基本主導原則？",
+        options: ["居家安老、院舍為本", "老有所屬、持續照顧", "自負盈虧、錢跟人走", "社區支援、醫療優先"],
+        ans: 1,
+        exp: "安老服務目標以「老有所屬」和「持續照顧」為基本主導原則，達至老有所養、老有所屬、老有所為。"
+      },
+      {
+        id: "q3",
+        cat: "unit1_2",
+        catLabel: "單元(一) 行業與法例",
+        q: "以下哪一項屬於受政府資助的「社區照顧服務」，而非住宿照顧服務？",
+        options: ["護理安老院", "護養院", "改善家居及社區照顧服務", "津助安老院"],
+        ans: 2,
+        exp: "社區照顧服務包括：(1)綜合家居照顧服務、(2)改善家居及社區照顧服務、(3)長者日間護理中心；其餘三項均屬住宿照顧服務。"
+      },
+      {
+        id: "q4",
+        cat: "unit1_2",
+        catLabel: "單元(一) 行業與法例",
+        q: "根據《安老院規例》，申請註冊為「保健員」的第一項基本條件是什麼？",
+        options: ["完成一項社會福利署署長批准的訓練課程", "擁有至少三年私營安老院工作經驗", "持有香港註冊護士執業證書", "年滿 25 歲並通過體能測試"],
+        ans: 0,
+        exp: "單元（一）1.4 申請註冊為保健員的第一項條件：完成一項社會福利署署長批准的訓練課程。"
+      },
+      {
+        id: "q5",
+        cat: "unit1_2",
+        catLabel: "單元(二) 長者基礎知識",
+        q: "根據第 46 頁第（6）點，長者進行適量運動時，腦部會分泌哪一種物質，使人感到愉快、消除焦慮抑鬱並具有天然止痛作用？",
+        options: ["腎上腺素（Adrenaline）", "胰島素（Insulin）", "安多酚（Endorphins）", "褪黑激素（Melatonin）"],
+        ans: 2,
+        exp: "第 46 頁第（6）點重點：適量運動時腦部會分泌「安多酚」，使人愉快、驅除焦慮和抑鬱，也是天然止痛劑。"
+      },
+      {
+        id: "q6",
+        cat: "unit1_2",
+        catLabel: "單元(二) 長者基礎知識",
+        q: "心理學家馬斯洛（Maslow）歸納的人類需求五個層次中，最基礎（最低層次）及最高層次分別是什麼？",
+        options: ["安全需求；自我地位及自尊", "生理需求；自我實現", "社會需求；安全需求", "生理需求；社會需求"],
+        ans: 1,
+        exp: "由低至高順序為：1.生理需求 → 2.安全需求 → 3.社會需求 → 4.自我地位及自尊 → 5.自我實現。"
+      },
+      {
+        id: "q7",
+        cat: "unit1_2",
+        catLabel: "單元(二) 長者基礎知識",
+        q: "關於第 49 頁「類風濕性關節炎（RA）」與「骨關節炎（OA）」的分別，以下哪項描述正確？",
+        options: ["骨關節炎（OA）多呈對稱性，且清晨起床時特別僵硬", "類風濕性關節炎（RA）屬自身免疫系統炎症，常呈對稱性紅腫熱痛及天鵝頸變形", "類風濕性關節炎（RA）男性患者比女性多 3 至 5 倍", "骨關節炎（OA）與關節軟骨磨損完全無關"],
+        ans: 1,
+        exp: "RA 屬自身免疫炎症（女性為男性3–5倍），呈對稱性、清晨僵硬、天鵝頸變形；OA 則為局部關節軟骨退化磨損及長骨刺。"
+      },
+      {
+        id: "q8",
+        cat: "unit1_2",
+        catLabel: "單元(二) 長者基礎知識",
+        q: "成年人在靜止休息狀態下，高血壓的醫學定義為收縮壓及舒張壓持續達到或超過哪個數值？",
+        options: ["收縮壓 ≥ 120 mmHg，舒張壓 ≥ 80 mmHg", "收縮壓 ≥ 130 mmHg，舒張壓 ≥ 85 mmHg", "收縮壓 ≥ 140 mmHg，舒張壓 ≥ 90 mmHg", "收縮壓 ≥ 160 mmHg，舒張壓 ≥ 100 mmHg"],
+        ans: 2,
+        exp: "高血壓定義：靜止休息狀態下，收縮壓持續 ≥ 140 mmHg，舒張壓持續 ≥ 90 mmHg。"
+      },
+      {
+        id: "q9",
+        cat: "unit3",
+        catLabel: "單元(三) 護理程序與技巧",
+        q: "護理程序的五個步驟，以下哪一個排列次序完全正確？",
+        options: ["診斷 → 評估 → 計劃 → 執行 → 檢討", "評估 → 計劃 → 診斷 → 執行 → 檢討", "評估 → 診斷 → 計劃 → 執行 → 檢討", "計劃 → 評估 → 診斷 → 檢討 → 執行"],
+        ans: 2,
+        exp: "護理程序五個標準步驟必須按順序：評估 → 診斷 → 計劃 → 執行 → 檢討。"
+      },
+      {
+        id: "q10",
+        cat: "unit3",
+        catLabel: "單元(三) 護理程序與技巧",
+        q: "根據第 74 頁沐浴程序，替長者開花灑淋浴時的正確開水次序及水溫大約是多少？",
+        options: ["先熱水、後冷水；水溫約 45°C", "手持花灑，先冷水、後熱水；水溫大約 40°C", "同時開冷熱水；水溫約 35°C", "先熱水、後冷水；直接請長者試水溫"],
+        ans: 1,
+        exp: "第 74 頁重點：手持花灑，先轉至冷水、後開熱水，水溫大約 40°C，先由護理人員用手試水溫。"
+      },
+      {
+        id: "q11",
+        cat: "unit3",
+        catLabel: "單元(三) 人體結構與功能",
+        q: "關於血管的分類與功能，以下哪一項敘述是正確的？",
+        options: ["所有動脈都輸送高含氧血，包括肺動脈", "靜脈是將低含氧血送回心臟的血管，除了肺靜脈", "動脈是將血液送回心臟的血管", "靜脈負責血液與細胞組織之間的物質交換"],
+        ans: 1,
+        exp: "動脈送高含氧血出心臟（除了肺動脈）；靜脈送低含氧血回心臟（除了肺靜脈）；微血管負責物質交換。"
+      },
+      {
+        id: "q12",
+        cat: "unit3",
+        catLabel: "單元(三) 人體結構與功能",
+        q: "根據第 82 頁血液組成，哪一種血細胞的主要功能是「幫助血液凝結及傷口癒合」？",
+        options: ["紅血球", "白血球", "血小板", "血漿蛋白"],
+        ans: 2,
+        exp: "第 82 頁：紅血球攜帶氧氣；白血球負責免疫；血小板幫助血液凝結及傷口癒合。"
+      },
+      {
+        id: "q13",
+        cat: "unit3",
+        catLabel: "單元(三) 人體結構與功能",
+        q: "運用心瓣口訣「左二右三」，當低含氧血由右心房流向右心室時，會經過哪一個心瓣？",
+        options: ["二尖瓣", "三尖瓣", "主動脈瓣", "肺動脈瓣"],
+        ans: 1,
+        exp: "「左二右三」：右心房與右心室之間是「三尖瓣」；左心房與左心室之間是「二尖瓣」。"
+      },
+      {
+        id: "q14",
+        cat: "unit3",
+        catLabel: "單元(三) 人體結構與功能",
+        q: "第 79 頁周圍神經系統由多少對腦神經及多少對脊神經組成？",
+        options: ["10 對腦神經及 30 對脊神經", "12 對腦神經及 31 對脊神經", "31 對腦神經及 12 對脊神經", "12 對腦神經及 24 對脊神經"],
+        ans: 1,
+        exp: "周圍神經系統包括 12 對腦神經及 31 對脊神經。"
+      },
+      {
+        id: "q15",
+        cat: "unit3",
+        catLabel: "單元(三) 人體結構與功能",
+        q: "以下哪一組器官全部屬於「泌尿系統（A 項）」的組成部份？",
+        options: ["肝臟、膽囊、胰臟、膀胱", "腎臟、輸尿管、膀胱、尿道", "腎上腺、輸尿管、前列腺、尿道", "腎臟、脾臟、膀胱、直腸"],
+        ans: 1,
+        exp: "泌尿系統 A 項包括：腎臟、輸尿管、膀胱及尿道。"
+      },
+      {
+        id: "q16",
+        cat: "unit9_10",
+        catLabel: "單元(九) 營養及飲食",
+        q: "長者出現吞嚥困難時，以下哪一項「不屬於」吞嚥困難的常見併發症？",
+        options: ["吸入性肺炎", "氣道阻塞", "營養不良及缺水", "類風濕性關節炎"],
+        ans: 3,
+        exp: "單元九 9.3 吞嚥困難常見併發症：吸入性肺炎、氣道阻塞、營養不良、缺水、體重下降。"
+      },
+      {
+        id: "q17",
+        cat: "unit9_10",
+        catLabel: "單元(九) 營養及飲食",
+        q: "為減少頭部後仰從而預防流質嗆咳，應為吞嚥困難長者選用哪一種特別餐具？",
+        options: ["高低碟", "斜口杯", "夾式筷子", "普通深湯匙"],
+        ans: 1,
+        exp: "斜口杯（Cut-out cup）讓長者飲水時無需將頭部大幅向後仰，有效減低嗆咳風險。"
+      },
+      {
+        id: "q18",
+        cat: "unit9_10",
+        catLabel: "單元(十) 藥物認識",
+        q: "根據單元十存放藥物總則，除非標籤特別註明需存放在雪櫃（維持在 2–8°C），否則一般藥物應儲存在室溫大約多少度左右？",
+        options: ["15°C 左右", "20°C 左右", "25°C 左右", "30°C 左右"],
+        ans: 2,
+        exp: "單元十 10.2 存放藥物總則：雪櫃溫度維持在 2–8°C，否則藥物應儲存於室溫約 25°C 左右。"
+      },
+      {
+        id: "q19",
+        cat: "unit9_10",
+        catLabel: "單元(十) 藥物認識",
+        q: "執行藥物「三核五對」時，以下哪一項是「三核」的正確時間點？",
+        options: ["早上核、中午核、晚上核", "取出藥瓶時核對、取出藥物前核對、蓋好放回藥櫃前核對", "詢問姓名時核對、吞藥前核對、吞藥後核對", "醫生開藥時核對、藥房配藥時核對、家屬探訪時核對"],
+        ans: 1,
+        exp: "三核：(1)從藥櫃取出藥瓶/藥袋時；(2)從容器取出藥物前；(3)把藥瓶蓋好放回藥櫃前。"
+      },
+      {
+        id: "q20",
+        cat: "unit9_10",
+        catLabel: "單元(十) 藥物認識",
+        q: "倒藥水給長者服用時，如果不小心倒出過多的藥水，應該如何處理？",
+        options: ["立即倒回原裝藥瓶內以免浪費", "留待下一餐再給同一位長者服用", "必須丟棄，不可倒回藥瓶內", "分給另一位服用相同藥物的院友"],
+        ans: 2,
+        exp: "單元十注意事項：倒出過多的藥水必須丟棄，不可倒回藥瓶內，以免污染整瓶藥物。"
+      }
+    ];
+
+    var CURRICULUM_DATA = [
+      { code: "單元（一）", title: "課程及行業介紹（第1–33頁）", focus: true, items: ["1.1 課程簡介", "1.2 香港長者福利及安老服務概況（CGAT、老有所屬、資助長期護理服務）", "1.3 《安老院條例》、《安老院規例》及「安老院實務守則」", "1.4 保健員的職責（1–10項）及註冊條件"] },
+      { code: "單元（二）", title: "長者護理的基礎知識（第34–56頁）", focus: true, items: ["2.1 健康的概念（WHO 四大範疇、馬斯洛五層需求）", "2.2 老化的概念", "2.3 長者的生理及心理變化（筋骨肌肉、運動安多酚、高血壓、RA/OA、抑鬱與焦慮）", "2.4 如何協助長者適應安老院生活（第53頁困難與協助方法）"] },
+      { code: "單元（三）", title: "基礎護理技巧（第57–111頁）", focus: true, items: ["3.1 護理目的、原則及程序（五步驟、計劃五原則）", "3.2 長者的個人護理（第70頁口腔護理、第74頁沐浴水溫程序）", "3.3 人體結構及功能（神經、內分泌、感官、循環左二右三、血液、呼吸、骨骼、消化、泌尿、生殖、皮膚）", "3.4 生命表徵量度、記錄及監察（主觀與客觀觀察、體溫脈搏呼吸血壓 BMI）"] },
+      { code: "單元（四）", title: "長者生理狀況及護理技巧（第112–328頁）", focus: false, items: ["4.1–4.3 呼吸系統疾病及氧氣抽痰護理", "4.4–4.8 循環系統及眼耳鼻喉護理", "4.9–4.14 排泄系統、腹膜透析、失禁及尿喉處理", "4.15–4.17 內分泌系統（糖尿病驗血糖及胰島素）", "4.18–4.24 肌肉骨骼與皮膚系統（壓瘡預防及護理）", "4.25–4.27 消化系統及胃造瘻／鼻胃管護理"] },
+      { code: "單元（五）", title: "長者心理及精神狀況及護理技巧（第329–375頁）", focus: false, items: ["5.1–5.5 長者心理衛生、柏金遜及精神科疾病", "5.6–5.7 認知障礙症簡介及遊走／尖叫行為處理", "5.8–5.11 消閒社交、失眠處理、性需要及善終服務", "5.12–5.14 虐老認識（六大類別）及與長者家屬溝通技巧"] },
+      { code: "單元（六）", title: "安老院服務及管理（第376–402頁）", focus: false, items: ["6.1–6.2 日常起居程序表編訂及特別事故處理", "6.3–6.4 住客健康記錄及權利", "6.5–6.6 護理員工督導及法律責任"] },
+      { code: "單元（七）", title: "社康護理服務介紹（第403–412頁）", focus: false, items: ["7.1–7.2 社康護理及精神科社康服務", "7.3–7.4 醫管局 CGAT、衛生署長者健康外展隊及護理出院計劃"] },
+      { code: "單元（八）", title: "運動、復康及扶抱技巧（第413–449頁）", focus: false, items: ["8.1–8.4 長者運動、坐臥姿勢、物理治療及職業治療", "8.5–8.6 助行器具、輪椅使用及安全扶抱轉移技巧"] },
+      { code: "單元（九）", title: "營養及飲食（第450–472頁）", focus: true, items: ["9.1 營養及健康飲食原則（A–F項）", "9.2 特別膳食（低鹽、低糖等）及餐單設計", "9.3 協助飲食及長者常見進食問題（A–G項）、併發症與輔助工具", "9.4 餵食技巧及凝固粉使用"] },
+      { code: "單元（十）", title: "藥物認識（第473–498頁）", focus: true, items: ["10.1 藥物基本認識（英文縮寫、副作用及標籤）", "10.2 藥物處理（存放2–8°C/25°C A–H項、三核五對及注意事項）", "10.3 棄置藥物的處理方法"] },
+      { code: "單元（十一）", title: "環境安全及預防意外（第499–514頁）", focus: false, items: ["11.1–11.3 常見意外（跌倒、骨折、腦震盪）預防及記錄", "11.4 約束物品的使用原則、方法及程序"] },
+      { code: "單元（十二）", title: "傷口護理及感染控制（第515–577頁）", focus: false, items: ["12.1–12.4 消毒技巧、無菌傷口換症及利器受污染物處理", "12.5–12.12 傳染病預防爆發、隔離室及個人防護裝備（PPE）"] },
+      { code: "單元（十三）", title: "急救常識及附錄（第578頁起）", focus: false, items: ["單元十三：急救常識（聖約翰急救考試範圍）", "附錄 1：意外事件報告｜附錄 2：安老院特別事故報告｜附錄 3：藥物風險管理報告"] }
+    ];
+
+    // ==========================================
+    // 3. NAVIGATION & GROUPING LOGIC
+    // ==========================================
+    function switchTab(targetId) {
+      document.querySelectorAll(".nav-tab").forEach(function(btn) {
+        btn.classList.toggle("active", btn.dataset.target === targetId);
+      });
+      document.querySelectorAll(".view-section").forEach(function(sec) {
+        sec.classList.toggle("active", sec.id === targetId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-tab").forEach(function(btn) {
+      btn.addEventListener("click", function() { switchTab(btn.dataset.target); });
+    });
+
+    function jumpToGroup(groupName) {
+      switchTab("view-focus");
+      currentGroup = groupName;
+      document.querySelectorAll("#group-filters .filter-pill").forEach(function(p) {
+        p.classList.toggle("active", p.dataset.group === groupName);
+      });
+      renderNotes();
+    }
+
+    document.querySelectorAll("[data-jump]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        jumpToGroup(btn.dataset.jump);
+      });
+    });
+
+    document.getElementById("btn-go-quiz").addEventListener("click", function() {
+      switchTab("view-quiz");
+    });
+
+    // ==========================================
+    // 4. NOTES RENDERING & CANTONESE TTS
+    // ==========================================
+    var currentGroup = "test1";
+
+    function renderNotes() {
+      var container = document.getElementById("notes-container");
+      var keyword = document.getElementById("note-search").value.trim().toLowerCase();
+      var filtered = STUDY_NOTES.filter(function(item) {
+        var matchGroup = item.groups.indexOf(currentGroup) !== -1;
+        var matchSearch = !keyword || (item.title + item.unit + item.html).toLowerCase().indexOf(keyword) !== -1;
+        return matchGroup && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center; color:var(--text-muted);">找不到符合「' + keyword + '」的重點筆記，請嘗試其他關鍵字。</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(function(n) {
+        return '<div class="note-block ' + (n.isExamFocus ? 'exam-focus' : '') + '">' +
+          '<div class="note-header">' +
+            '<div>' +
+              '<span class="badge badge-teal" style="margin-bottom:4px;">' + n.unit + '</span>' +
+              '<h3 class="note-title">' + n.title + '</h3>' +
+            '</div>' +
+            '<button type="button" class="tts-btn" data-tts-id="' + n.id + '">🔊 粵語朗讀</button>' +
+          '</div>' +
+          '<div class="note-body">' + n.html + '</div>' +
+        '</div>';
+      }).join("");
+
+      container.querySelectorAll("[data-tts-id]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          speakCantonese(btn.dataset.ttsId);
+        });
+      });
+    }
+
+    document.querySelectorAll("#group-filters .filter-pill").forEach(function(pill) {
+      pill.addEventListener("click", function() {
+        document.querySelectorAll("#group-filters .filter-pill").forEach(function(p) { p.classList.remove("active"); });
+        pill.classList.add("active");
+        currentGroup = pill.dataset.group;
+        renderNotes();
+      });
+    });
+
+    document.getElementById("note-search").addEventListener("input", renderNotes);
+
+    // Cantonese Web Speech Engine
+    var speechQueue = [];
+    var speechHeartbeat = null;
+    window.__activeSpeechUtterance = null;
+
+    function getCantoneseVoice() {
+      var voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      for (var i = 0; i < voices.length; i++) {
+        var v = voices[i];
+        var lang = (v.lang || "").toLowerCase();
+        var name = (v.name || "").toLowerCase();
+        if (lang.indexOf("zh-tw") !== -1 || lang.indexOf("zh-cn") !== -1) continue;
+        if (lang.indexOf("zh-hk") !== -1 || lang.indexOf("yue") !== -1 || name.indexOf("cantonese") !== -1 || name.indexOf("粵語") !== -1 || name.indexOf("hong kong") !== -1 || name.indexOf("tracy") !== -1 || name.indexOf("hiumiu") !== -1 || name.indexOf("sin-ji") !== -1) {
+          return v;
+        }
+      }
+      return null;
+    }
+
+    function stopSpeech() {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      speechQueue = [];
+      window.__activeSpeechUtterance = null;
+      if (speechHeartbeat) {
+        clearInterval(speechHeartbeat);
+        speechHeartbeat = null;
+      }
+    }
+
+    function playNextChunk() {
+      if (speechQueue.length === 0) {
+        stopSpeech();
+        return;
+      }
+      var chunk = speechQueue.shift();
+      var utter = new SpeechSynthesisUtterance(chunk);
+      utter.lang = "zh-HK";
+      var hkVoice = getCantoneseVoice();
+      if (hkVoice) utter.voice = hkVoice;
+      utter.rate = 1.02;
+
+      window.__activeSpeechUtterance = utter;
+      utter.onend = function() {
+        window.__activeSpeechUtterance = null;
+        playNextChunk();
+      };
+      utter.onerror = function() {
+        window.__activeSpeechUtterance = null;
+        playNextChunk();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function startChunkedCantoneseSpeech(fullText) {
+      if (!window.speechSynthesis) return;
+      stopSpeech();
+      var rawParts = fullText.split(/([。！？；;!?]+|\.\s+)/);
+      var chunks = [];
+      for (var i = 0; i < rawParts.length; i += 2) {
+        var sentence = (rawParts[i] || "") + (rawParts[i + 1] || "");
+        var trimmed = sentence.trim();
+        if (trimmed) {
+          if (trimmed.length > 90) {
+            for (var j = 0; j < trimmed.length; j += 80) {
+              chunks.push(trimmed.slice(j, j + 80));
+            }
+          } else {
+            chunks.push(trimmed);
+          }
+        }
+      }
+      speechQueue = chunks;
+      speechHeartbeat = setInterval(function() {
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.pause();
+          window.speechSynthesis.resume();
+        }
+      }, 8500);
+      playNextChunk();
+    }
+
+    function speakCantonese(noteId) {
+      var note = STUDY_NOTES.find(function(n) { return n.id === noteId; });
+      if (note && note.speechText) {
+        startChunkedCantoneseSpeech(note.speechText);
+      }
+    }
+
+    document.getElementById("read-all-notes").addEventListener("click", function() {
+      var visibleTexts = STUDY_NOTES.filter(function(n) { return n.groups.indexOf(currentGroup) !== -1; }).map(function(n) { return n.speechText; }).join("。");
+      if (visibleTexts) startChunkedCantoneseSpeech(visibleTexts);
+    });
+
+    // ==========================================
+    // 5. QUIZ ENGINE & WEAKNESS TRACKER
+    // ==========================================
+    var STORAGE_STATS_KEY = "hw_quiz_stats_v1";
+    var userStats = { answered: {}, wrongIds: [] };
+    try {
+      var savedRaw = window.localStorage.getItem(STORAGE_STATS_KEY);
+      if (savedRaw) userStats = JSON.parse(savedRaw);
+    } catch (e) {}
+
+    var currentQMode = "test1";
+    var activeQuizList = [];
+    var currentQIndex = 0;
+    var sessionScore = 0;
+
+    function saveStats() {
+      try {
+        window.localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify(userStats));
+      } catch (e) {}
+      updateDashboardStats();
+    }
+
+    function updateDashboardStats() {
+      var total = QUIZ_BANK.length;
+      var answeredIds = Object.keys(userStats.answered);
+      var correctCount = answeredIds.filter(function(id) { return userStats.answered[id] === true; }).length;
+      var pct = Math.round((correctCount / total) * 100);
+      document.getElementById("stat-mastered").textContent = pct + "%";
+      document.getElementById("stat-weak").textContent = userStats.wrongIds.length;
+      document.getElementById("weak-count-pill").textContent = userStats.wrongIds.length;
+
+      var cats = {
+        "unit1_2": "單元(一)及(二) 行業法例與老化心理",
+        "unit3": "單元(三) 護理程序與人體結構",
+        "unit9_10": "單元(九)及(十) 營養飲食與藥物三核五對"
+      };
+      var dash = document.getElementById("weakness-dashboard");
+      dash.innerHTML = Object.keys(cats).map(function(cKey) {
+        var catQs = QUIZ_BANK.filter(function(q) { return q.cat === cKey; });
+        var catWrong = catQs.filter(function(q) { return userStats.wrongIds.indexOf(q.id) !== -1; }).length;
+        var catDone = catQs.filter(function(q) { return userStats.answered[q.id] === true; }).length;
+        var barPct = Math.round((catDone / catQs.length) * 100);
+        return '<div style="margin-bottom:12px;">' +
+          '<div style="display:flex; justify-content:space-between; font-size:0.88rem; font-weight:700; margin-bottom:4px;">' +
+            '<span>' + cats[cKey] + '</span>' +
+            '<span>已掌握 ' + catDone + '/' + catQs.length + ' 題 ' + (catWrong > 0 ? '<span class="badge badge-red">錯題 ' + catWrong + '</span>' : '<span class="badge badge-green">表現良好</span>') + '</span>' +
+          '</div>' +
+          '<div style="height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden;">' +
+            '<div style="height:100%; width:' + barPct + '%; background:var(--primary); transition:width 0.3s;"></div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function startQuiz(mode) {
+      currentQMode = mode;
+      if (mode === "weak") {
+        activeQuizList = QUIZ_BANK.filter(function(q) { return userStats.wrongIds.indexOf(q.id) !== -1; });
+      } else if (mode === "test1") {
+        activeQuizList = QUIZ_BANK.slice();
+      } else {
+        activeQuizList = QUIZ_BANK.filter(function(q) { return q.cat === mode; });
+      }
+      currentQIndex = 0;
+      sessionScore = 0;
+      document.getElementById("quiz-progress-badge").textContent = "本組共 " + activeQuizList.length + " 題";
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      var arena = document.getElementById("quiz-arena");
+      if (activeQuizList.length === 0) {
+        arena.innerHTML = '<div style="text-align:center; padding:24px;">' +
+          '<div style="font-size:2.2rem;">🎉</div>' +
+          '<h3>太好了！目前沒有待加強的錯題紀錄。</h3>' +
+          '<p style="color:var(--text-muted);">你可以切換至「測驗(1) 綜合模擬」繼續挑戰全套題目。</p>' +
+        '</div>';
+        return;
+      }
+
+      if (currentQIndex >= activeQuizList.length) {
+        arena.innerHTML = '<div style="text-align:center; padding:24px;">' +
+          '<div style="font-size:2.4rem;">🏆</div>' +
+          '<h3>本輪測驗完成！得分：' + sessionScore + ' / ' + activeQuizList.length + '</h3>' +
+          '<p style="color:var(--text-muted);">答錯的題目已自動加入「弱項/錯題本」，方便你隨時針對重溫。</p>' +
+          '<div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">' +
+            '<button type="button" class="action-btn" id="btn-retry-quiz">重新再測一次</button>' +
+            (userStats.wrongIds.length > 0 ? '<button type="button" class="action-btn danger" id="btn-weak-quiz">立即特訓錯題 (' + userStats.wrongIds.length + '題)</button>' : '') +
+          '</div>' +
+        '</div>';
+        var retryBtn = document.getElementById("btn-retry-quiz");
+        if (retryBtn) retryBtn.addEventListener("click", function() { startQuiz(currentQMode); });
+        var weakBtn = document.getElementById("btn-weak-quiz");
+        if (weakBtn) weakBtn.addEventListener("click", function() { selectQuizMode("weak"); });
+        return;
+      }
+
+      var item = activeQuizList[currentQIndex];
+      var letters = ["A", "B", "C", "D"];
+      arena.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
+          '<span class="badge badge-teal">' + item.catLabel + '</span>' +
+          '<span style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">第 ' + (currentQIndex + 1) + ' / ' + activeQuizList.length + ' 題</span>' +
+        '</div>' +
+        '<div style="font-size:1.06rem; font-weight:800; margin-bottom:14px; color:#0f172a;">' +
+          (currentQIndex + 1) + '. ' + item.q +
+        '</div>' +
+        '<div id="options-wrap">' +
+          item.options.map(function(opt, idx) {
+            return '<button type="button" class="quiz-option" data-opt-idx="' + idx + '">' +
+              '<strong>' + letters[idx] + '.</strong> ' + opt +
+            '</button>';
+          }).join("") +
+        '</div>' +
+        '<div id="quiz-feedback"></div>';
+
+      arena.querySelectorAll("[data-opt-idx]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          handleAnswer(parseInt(btn.dataset.optIdx, 10));
+        });
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      var item = activeQuizList[currentQIndex];
+      var buttons = document.querySelectorAll("#options-wrap .quiz-option");
+      buttons.forEach(function(btn, idx) {
+        btn.disabled = true;
+        if (idx === item.ans) btn.classList.add("correct");
+        if (idx === selectedIdx && idx !== item.ans) btn.classList.add("wrong");
+      });
+
+      var isRight = selectedIdx === item.ans;
+      if (isRight) {
+        sessionScore++;
+        userStats.answered[item.id] = true;
+        userStats.wrongIds = userStats.wrongIds.filter(function(id) { return id !== item.id; });
+      } else {
+        userStats.answered[item.id] = false;
+        if (userStats.wrongIds.indexOf(item.id) === -1) {
+          userStats.wrongIds.push(item.id);
+        }
+      }
+      saveStats();
+
+      var fb = document.getElementById("quiz-feedback");
+      fb.innerHTML = '<div class="explanation-box">' +
+          '<strong>' + (isRight ? "✅ 答對了！" : "❌ 答錯了（已加入弱項錯題本）") + '</strong><br/>' +
+          '<span>' + item.exp + '</span>' +
+        '</div>' +
+        '<div style="margin-top:14px; text-align:right;">' +
+          '<button type="button" class="action-btn" id="btn-next-q">' +
+            (currentQIndex + 1 < activeQuizList.length ? "下一題 →" : "查看成績結算") +
+          '</button>' +
+        '</div>';
+      document.getElementById("btn-next-q").addEventListener("click", nextQuestion);
+    }
+
+    function nextQuestion() {
+      currentQIndex++;
+      renderQuestion();
+    }
+
+    function selectQuizMode(mode) {
+      document.querySelectorAll("#quiz-mode-filters .filter-pill").forEach(function(p) {
+        p.classList.toggle("active", p.dataset.qmode === mode);
+      });
+      startQuiz(mode);
+    }
+
+    document.querySelectorAll("#quiz-mode-filters .filter-pill").forEach(function(pill) {
+      pill.addEventListener("click", function() { selectQuizMode(pill.dataset.qmode); });
+    });
+
+    document.getElementById("reset-stats-btn").addEventListener("click", function() {
+      if (confirm("確定要重設所有測驗分數與錯題紀錄嗎？")) {
+        userStats = { answered: {}, wrongIds: [] };
+        saveStats();
+        startQuiz(currentQMode);
+      }
+    });
+
+    // ==========================================
+    // 6. CURRICULUM RENDERER
+    // ==========================================
+    function renderCurriculum() {
+      var list = document.getElementById("curriculum-list");
+      list.innerHTML = CURRICULUM_DATA.map(function(m, idx) {
+        return '<div class="module-card ' + (m.focus ? 'open' : '') + '" id="mod-' + idx + '">' +
+          '<div class="module-head" data-mod-target="mod-' + idx + '">' +
+            '<span><strong>' + m.code + '</strong> ' + m.title + '</span>' +
+            '<span>' + (m.focus ? '<span class="badge badge-red">測驗(1)範圍</span> ' : '') + '▾</span>' +
+          '</div>' +
+          '<div class="module-body">' +
+            '<ul style="margin:0; padding-left:20px;">' +
+              m.items.map(function(i) { return '<li>' + i + '</li>'; }).join("") +
+            '</ul>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+
+      list.querySelectorAll("[data-mod-target]").forEach(function(head) {
+        head.addEventListener("click", function() {
+          document.getElementById(head.dataset.modTarget).classList.toggle("open");
+        });
+      });
+    }
+
+    // Initialize App immediately
+    checkAuth();
+    renderNotes();
+    renderCurriculum();
+    updateDashboardStats();
+    startQuiz("test1");
+  </script>
+</body>
+</html>
