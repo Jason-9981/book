@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="version" content="v0.5" />
+  <meta name="version" content="v0.6" />
   <meta name="build-date" content="2026-12-16" />
-  <title>保健員證書學習及溫習系統 | YT063DS89</title>
+  <title>保健員證書全方位學習與溫習系統 | YT063DS89</title>
   <style>
     :root {
       --primary: #0f766e;
@@ -36,7 +36,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.68;
     }
     body {
       padding-bottom: calc(92px + env(safe-area-inset-bottom));
@@ -120,7 +120,7 @@
       box-shadow: 0 2px 12px rgba(0,0,0,0.12);
     }
     .header-top {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -142,9 +142,9 @@
       min-height: 36px;
     }
 
-    /* Top Nav Tabs (Desktop & Tablet) */
+    /* Top Nav Tabs */
     .nav-bar {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 10px auto 0;
       display: flex;
       gap: 8px;
@@ -171,14 +171,11 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
 
-    /* Mobile Bottom Tab Bar */
-    .mobile-bottom-nav {
-      display: none;
-    }
+    .mobile-bottom-nav { display: none; }
 
     /* Main Container */
     main {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 14px auto;
       padding: 0 14px;
     }
@@ -208,7 +205,7 @@
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
       gap: 14px;
     }
     .stat-row {
@@ -228,7 +225,7 @@
     .stat-num { font-size: 1.28rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
     .stat-label { font-size: 0.76rem; color: var(--text-muted); margin-top: 4px; }
 
-    /* Progress Bar Component */
+    /* Progress Bar */
     .progress-wrap {
       background: #e2e8f0;
       border-radius: 999px;
@@ -243,7 +240,7 @@
       transition: width 0.35s ease;
     }
 
-    /* Badges & Pills */
+    /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -259,7 +256,7 @@
     .badge-green { background: var(--success-light); color: #166534; }
     .badge-blue { background: var(--info-light); color: #1e40af; }
 
-    /* Drive Resource Links */
+    /* Action Items */
     .drive-list { display: flex; flex-direction: column; gap: 10px; }
     .drive-item {
       display: flex;
@@ -281,7 +278,39 @@
     .drive-name { font-weight: 700; font-size: 0.92rem; line-height: 1.35; }
     .drive-desc { font-size: 0.77rem; color: var(--text-muted); line-height: 1.35; margin-top: 2px; }
 
-    /* Grouping Filter Pills */
+    /* QR Share Box */
+    .qr-share-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #f0fdfa;
+      border: 1.5px solid #99f6e4;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .qr-thumb {
+      width: 104px;
+      height: 104px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+      border: 1px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+    .qr-url-pill {
+      font-family: monospace;
+      font-size: 0.78rem;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      border-radius: 8px;
+      word-break: break-all;
+      color: #0f172a;
+      margin: 6px 0;
+    }
+
+    /* Filter Pills & Search */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -305,8 +334,6 @@
       color: #fff;
       border-color: var(--primary);
     }
-
-    /* Search Input */
     .search-box {
       width: 100%;
       padding: 12px 14px;
@@ -319,7 +346,7 @@
     }
     .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
 
-    /* Notes Accordion / Cards */
+    /* Notes & Textbook Cards */
     .note-block {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -353,6 +380,13 @@
       margin-top: 6px;
       line-height: 1.35;
     }
+    .note-body h4 {
+      color: var(--primary-dark);
+      margin: 14px 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--primary-light);
+      font-size: 0.98rem;
+    }
     .note-body ul, .note-body ol { margin: 6px 0; padding-left: 20px; }
     .note-body li { margin-bottom: 6px; }
     .highlight { background: #fef08a; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
@@ -375,7 +409,33 @@
       border-color: #fecaca;
     }
 
-    /* Floating Mini Audio Player Bar */
+    /* Textbook Unit Reader */
+    .tb-unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .tb-unit-head {
+      padding: 15px 16px;
+      background: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .tb-unit-head:hover { background: #f0fdfa; }
+    .tb-unit-body {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .tb-unit-card.open .tb-unit-body { display: block; }
+
+    /* Floating Mini Audio Player */
     #tts-floating-bar {
       position: fixed;
       left: 12px;
@@ -415,32 +475,6 @@
       cursor: pointer;
     }
     .tts-mini-btn.stop { background: #dc2626; }
-
-    /* Curriculum Tree */
-    .module-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      overflow: hidden;
-      background: var(--surface);
-    }
-    .module-head {
-      padding: 14px;
-      background: #f8fafc;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .module-body {
-      padding: 14px;
-      border-top: 1px solid var(--border);
-      display: none;
-      font-size: 0.92rem;
-    }
-    .module-card.open .module-body { display: block; }
 
     /* Quiz Engine */
     .quiz-option {
@@ -511,16 +545,9 @@
       background: var(--surface);
       transition: all 0.15s;
     }
-    .session-item.done {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-    }
-    .session-item.exam-day {
-      border-left: 5px solid var(--danger);
-    }
-    .session-item.visit-day {
-      border-left: 5px solid var(--primary);
-    }
+    .session-item.done { background: #f0fdf4; border-color: #bbf7d0; }
+    .session-item.exam-day { border-left: 5px solid var(--danger); }
+    .session-item.visit-day { border-left: 5px solid var(--primary); }
     .session-check {
       width: 24px;
       height: 24px;
@@ -553,7 +580,7 @@
       font-size: 0.78rem;
     }
 
-    /* Mobile Responsive Optimizations (< 768px) */
+    /* Mobile Responsive Optimizations */
     @media (max-width: 767px) {
       .nav-bar { display: none; }
       .mobile-bottom-nav {
@@ -586,10 +613,7 @@
       }
       .mob-tab .mob-icon { font-size: 1.2rem; line-height: 1.1; }
       .mob-tab.active { color: var(--primary); }
-
-      .stat-row {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .stat-row { grid-template-columns: repeat(2, 1fr); }
       .filter-bar {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -598,39 +622,32 @@
         scrollbar-width: none;
       }
       .filter-bar::-webkit-scrollbar { display: none; }
-      .note-header {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .tts-btn {
-        width: 100%;
-        text-align: center;
-      }
-      #tts-floating-bar {
-        bottom: calc(64px + env(safe-area-inset-bottom));
-      }
+      .note-header { flex-direction: column; align-items: stretch; }
+      .tts-btn { width: 100%; text-align: center; }
+      .qr-share-box { flex-direction: column; text-align: center; }
+      #tts-floating-bar { bottom: calc(64px + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Login Gate (One-time Unlock) -->
+  <!-- Login Gate -->
   <div id="login-gate">
     <div class="login-card">
       <div class="login-icon">🏥</div>
       <h1>保健員證書學習系統</h1>
-      <p>課程編號：YT063DS89｜請輸入統一通行密碼解鎖</p>
+      <p>課程編號：YT063DS89｜同學共享溫習版</p>
       <input type="password" id="pass-input" class="login-input" placeholder="請輸入通行密碼" autocomplete="current-password" maxlength="20" />
       <button type="button" id="login-submit" class="login-btn">登入溫習系統</button>
       <div id="login-error" class="login-error"></div>
     </div>
   </div>
 
-  <!-- Header & Desktop Navigation -->
+  <!-- Header -->
   <header>
     <div class="header-top">
       <div>
-        <div class="brand-title">🏥 保健員證書溫習系統</div>
+        <div class="brand-title">🏥 保健員證書溫習與全書課文系統</div>
         <div class="brand-sub">YT063DS89｜仁愛堂專業培訓中心（元朗大棠路）</div>
       </div>
       <div class="header-actions">
@@ -639,16 +656,16 @@
       </div>
     </div>
     <nav class="nav-bar" id="main-nav">
-      <button type="button" class="nav-tab active" data-target="view-index">🏠 首頁與 Drive 索引</button>
+      <button type="button" class="nav-tab active" data-target="view-index">🏠 首頁與分享 QR</button>
+      <button type="button" class="nav-tab" data-target="view-textbook">📖 完整課文電子書 (1–13單元)</button>
       <button type="button" class="nav-tab" data-target="view-focus">🎯 考試重點分組</button>
       <button type="button" class="nav-tab" data-target="view-quiz">✍️ 智能測驗與錯題本</button>
-      <button type="button" class="nav-tab" data-target="view-curriculum">📚 課程完整大綱 (13單元)</button>
       <button type="button" class="nav-tab" data-target="view-schedule">📅 課程進度與行事曆</button>
     </nav>
   </header>
 
   <main>
-    <!-- VIEW 1: INDEX & GOOGLE DRIVE HUB -->
+    <!-- VIEW 1: HOME, ERB OLP & QR SHARE -->
     <section id="view-index" class="view-section active">
       <div class="stat-row">
         <div class="stat-box">
@@ -669,7 +686,7 @@
         </div>
       </div>
 
-      <!-- Course Progress Banner on Home -->
+      <!-- Course Progress Banner -->
       <div class="card">
         <div class="card-title">
           <span>📈 課程整體完成度追蹤（78 節 / 312 小時）</span>
@@ -682,91 +699,60 @@
         <div class="progress-wrap">
           <div class="progress-fill" id="home-progress-bar" style="width:0%;"></div>
         </div>
-        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:8px;">
-          💡 系統已按今日日期自動計算已上課堂，你亦可於「課程進度與行事曆」手動勾選或調整出席紀錄。
-        </div>
       </div>
 
       <div class="grid-2">
+        <!-- Left: Official Learning Platform & QR Code Share for Classmates -->
         <div class="card">
           <div class="card-title">
-            <span>📂 Google Drive 保健員資料夾索引</span>
-            <span class="badge badge-teal">雲端直達</span>
+            <span>📲 同學共享二維碼 &amp; 官方學習平台</span>
+            <span class="badge badge-teal">公開溫習版</span>
           </div>
           <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">
-            點擊以下項目可直接開啟你 Google Drive《保健員證書》內的核心檔案與官方教材：
+            本網頁已內置完整 13 個單元課文精華、圖解及練習題庫，歡迎同學掃描下方 QR Code 一同溫習：
           </p>
-          <div class="drive-list">
-            <a class="drive-item" href="https://drive.google.com/drive/folders/1uYEm5B9qqu5t0PAvmluPpKHSzhpHIswS" target="_blank" rel="noopener">
-              <div class="drive-item-info">
-                <span class="drive-icon">📁</span>
-                <div>
-                  <div class="drive-name">保健員證書（主資料夾）</div>
-                  <div class="drive-desc">ai-Jason &gt; 保健員證書 根目錄</div>
-                </div>
-              </div>
-              <span>↗</span>
-            </a>
-            <a class="drive-item" href="https://docs.google.com/document/d/15afdZsl6C7sfOYvo6zJZ5WhoR4zX33kA18uU5SjHaw8/edit" target="_blank" rel="noopener">
-              <div class="drive-item-info">
-                <span class="drive-icon">📝</span>
-                <div>
-                  <div class="drive-name">課程總結及日常紀錄 (Google Doc)</div>
-                  <div class="drive-desc">行政守則、考試時間表、日常學習筆記</div>
-                </div>
-              </div>
-              <span>↗</span>
-            </a>
-            <a class="drive-item" href="https://drive.google.com/drive/folders/1cJYxVcvB5HhC6H5gbTPRs6CHHB6zq9qj" target="_blank" rel="noopener">
-              <div class="drive-item-info">
-                <span class="drive-icon">📚</span>
-                <div>
-                  <div class="drive-name">官方內部 Notes（單元 1–13 及實務篇）</div>
-                  <div class="drive-desc">全套學員筆記 PDF、實務試評分標準及自修工作紙</div>
-                </div>
-              </div>
-              <span>↗</span>
-            </a>
-            <a class="drive-item" href="https://drive.google.com/file/d/1fi64TMXzc2_rJilmLjlWxHxWM9RHVLZ_/view" target="_blank" rel="noopener">
-              <div class="drive-item-info">
-                <span class="drive-icon">🗓️</span>
-                <div>
-                  <div class="drive-name">課程日程表 (2026-12-10_time_table.pdf)</div>
-                  <div class="drive-desc">全期上課、停課、參觀實習及考試日期</div>
-                </div>
-              </div>
-              <span>↗</span>
-            </a>
-            <a class="drive-item" href="https://drive.google.com/drive/folders/1I3mxpqx-U-cezU5R2Afjll0s5rdZrcLK" target="_blank" rel="noopener">
-              <div class="drive-item-info">
-                <span class="drive-icon">🌐</span>
-                <div>
-                  <div class="drive-name">html 網頁系統及 backup 資料夾</div>
-                  <div class="drive-desc">存放本溫習系統檔案及歷史版本備份</div>
-                </div>
-              </div>
-              <span>↗</span>
-            </a>
+
+          <div class="qr-share-box">
+            <img class="qr-thumb" src="data:image/png;base64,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IvwAECL8ABAi/AAQIvwAECL8ABBir/5Lhu87vXDSzJaN08+wdvv3ybdcaqN7Y5x+tfbmnDwy41TCP9rTC8EcY38Qh0/AWit1sozlVT8AhAg/AIQIPwCECD8AhAg/AIQIPwCECD8AhAg/AIQIPwCECD8AhAg/AITYq58n2TUxxd7p/LvU4CKe7tjwr326Jj+rk49tuOUTUxauhWX9ya4nesvffJPvzIv8rTyZV/0AECL8ABAi/AAQIvwAECL8ABAi/AAQIvwAECL8ABAi/AAQIvwAECL8ABBy7F79dor+1Zbt37csxK5ZPlek9ldf+4ELL8jw34fJT8232YMkhq/sEMeGn9esfaQ9hPCjyclMiS+EV/0AECL8ABAi/AAQIvwAECL8ABAi/AAQIvwAECL8ABAi/AAQIvwAECL8ABBir35eYRP+33JZthu+BMMPjwjhf/y0hjN+Sp6+CvzW5GW9eGxnPF9XTF6sb+MP71m86geAEOEHgBDhB4AQ4QeAEOEHgBDhB4AQ4QeAEOEHgBDhB4AQ4QeAEOEHgBB79V+ya7/u+7en3nWmW763s/v38GW9shCdPfPf4YCrt+VeOvUnQvgB/q/JP/0H5PybP/t28KofAEKEHwBChB8AQoQfAEKEHwBChB8AQoQfAEKEHwBChB8AQoQfAEKEHwBC7NVP1/ANwIcf3kJjz3T5NJexZ0qK8PMiw0tetmUqSWfS4+Q7c7n7h9FtGW2XWtMbeNUPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAh9urnRRe37B67+/dGWzaxHz6/4GbLr8YZl3ftWWz5ieAK4edAu0aljf0r54B5OcNPQZme5Yz/QrzMq34ACBF+AAgRfgAIEX4ACBF+AAgRfgAIEX4ACBF+AAgRfgAIEX4ACBF+AAixVz8sY8P2CbZMmtll+OExk/Bf0pnosOVMd13etd87+Se4c6bXjZ2o9Fffu8X98/SMSlrLq34ACBF+AAgRfgAIEX4ACBF+AAgRfgAIEX4ACBF+AAgRfgAIEX4ACBF+AAixV7/tnQ/UWdNdm8nzk9RC3P98dZ7oewg/LHP/8JKOLWNarkd617Le/2fE8Bv4gL+rbuBVPwCECD8AhAg/AIQIPwCECD8AhAg/AIQIPwCECD8AhAg/AIQIPwCECD8AhAg/AIR8GGkAAB3+xw8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACHCDwAhwg8AIcIPACH/BVzx7/vzGmvEAAAAAElFTkSuQmCC" alt="保健員溫習系統 QR Code" />
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:800; font-size:0.95rem; color:#0f172a;">📱 手機掃碼即開溫習網頁</div>
+              <div class="qr-url-pill">https://jason-9981.github.io/book/health_worker/</div>
+              <button type="button" class="tts-btn" id="btn-copy-url" style="margin-top:4px;">📋 一鍵複製分享網址</button>
+            </div>
+          </div>
+
+          <div class="drive-list" style="margin-top:12px;">
             <a class="drive-item" href="https://lms.erb.org" target="_blank" rel="noopener">
               <div class="drive-item-info">
                 <span class="drive-icon">💻</span>
                 <div>
                   <div class="drive-name">ERB 網上學習平台 (OLP)</div>
-                  <div class="drive-desc">登入帳號：s26120961｜申請編號：AYT2621948</div>
+                  <div class="drive-desc">登入官網下載官方教材及自修工作紙（請使用個人學員帳號登入）</div>
                 </div>
               </div>
               <span>↗</span>
             </a>
+            <button type="button" class="drive-item" style="width:100%; text-align:left; cursor:pointer;" id="btn-go-textbook">
+              <div class="drive-item-info">
+                <span class="drive-icon">📖</span>
+                <div>
+                  <div class="drive-name">完整課文電子書（單元 1–13 ＋ 圖解）</div>
+                  <div class="drive-desc">全書 578 頁核心內容HTML化，支援關鍵字搜尋及手機粵語朗讀</div>
+                </div>
+              </div>
+              <span class="badge badge-teal">立即閱讀</span>
+            </button>
           </div>
         </div>
 
+        <!-- Right: Quick Revision Shortcuts -->
         <div class="card">
           <div class="card-title">
             <span>🚀 快速溫習入口（按考核與出處分組）</span>
             <span class="badge badge-amber">已標明提醒出處</span>
           </div>
           <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">
-            每項重點均已標明【提醒出處】（官方 PDF 頁碼／實務篇「★」星號／歷屆與坊間高頻考點）：
+            每項重點均已標明【提醒出處】（官方 PDF 頁碼／實務篇「★」星號／歷屆高頻考點）：
           </p>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <button type="button" class="drive-item" style="width:100%; text-align:left; cursor:pointer;" data-jump="test1">
@@ -774,7 +760,7 @@
                 <span class="drive-icon">🔥</span>
                 <div>
                   <div class="drive-name">【測驗 1 重點專區】12月19日（星期六）</div>
-                  <div class="drive-desc">涵蓋單元 1、2、3、9、10 阿sir劃重點筆記（MC＋短問答＋長問答）</div>
+                  <div class="drive-desc">涵蓋單元 1、2、3、9、10 導師劃重點筆記（MC＋短問答＋長問答）</div>
                 </div>
               </div>
               <span class="badge badge-red">本週六考</span>
@@ -795,7 +781,7 @@
               <div class="drive-item-info">
                 <span class="drive-icon">🌐</span>
                 <div>
-                  <div class="drive-name">【歷屆與坊間高頻考點】網上考生實戰攻略</div>
+                  <div class="drive-name">【歷屆與坊間高頻考點】考場實戰攻略</div>
                   <div class="drive-desc">整合 ERB 評核大綱、社署實務守則及過往考生分享之失分陷阱</div>
                 </div>
               </div>
@@ -818,7 +804,7 @@
                 <span class="drive-icon">🎯</span>
                 <div>
                   <div class="drive-name">【智能小測驗 &amp; 錯題特訓】</div>
-                  <div class="drive-desc">即時批改 MC、查看長短問答標準要點、自動收集弱項錯題</div>
+                  <div class="drive-desc">即時批改 MC、查看詳盡出處解析、自動收集弱項錯題</div>
                 </div>
               </div>
               <span class="badge badge-green">立即操練</span>
@@ -828,7 +814,25 @@
       </div>
     </section>
 
-    <!-- VIEW 2: EXAM FOCUS GROUPING -->
+    <!-- VIEW 2: FULL HTML TEXTBOOK READER (UNITS 1 TO 13 + DIAGRAMS) -->
+    <section id="view-textbook" class="view-section">
+      <div class="card">
+        <div class="card-title">
+          <span>📖 保健員證書完整課文電子書（單元一至十三 ＋ 實務圖解）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="tts-btn" id="btn-expand-all-tb">全部展開</button>
+            <button type="button" class="tts-btn" id="btn-collapse-all-tb">全部收合</button>
+          </div>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+          已將官方全套教材（578頁）及《實務篇 1–10》精華轉化為流動網頁課文，附設心循環、PPE穿除、漂白水稀釋、胃管餵食及助行器圖解，點擊各單元即可展開閱讀或粵語朗讀：
+        </p>
+        <input type="text" id="tb-search" class="search-box" placeholder="🔍 搜尋全書課文內容（例如：心臟起搏器、白內障、利器箱、柏金遜、壓瘡、醣質交換...）" />
+        <div id="textbook-container"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: EXAM FOCUS GROUPING -->
     <section id="view-focus" class="view-section">
       <div class="card">
         <div class="card-title">
@@ -851,7 +855,7 @@
       </div>
     </section>
 
-    <!-- VIEW 3: QUIZ & WEAKNESS TRACKER -->
+    <!-- VIEW 4: QUIZ & WEAKNESS TRACKER -->
     <section id="view-quiz" class="view-section">
       <div class="card">
         <div class="card-title">
@@ -875,20 +879,6 @@
           <button type="button" class="font-btn" style="color:var(--danger); border-color:var(--danger);" id="reset-stats-btn">重設練習紀錄</button>
         </div>
         <div id="weakness-dashboard"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 4: COMPLETE 13-MODULE CURRICULUM -->
-    <section id="view-curriculum" class="view-section">
-      <div class="card">
-        <div class="card-title">
-          <span>📚 保健員證書完整課程架構（單元一至十三）</span>
-          <span class="badge badge-teal">全書 578 頁索引</span>
-        </div>
-        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
-          方便隨時查閱整個課程的學習藍圖與各單元章節頁數，點擊單元展開詳細目錄：
-        </p>
-        <div id="curriculum-list"></div>
       </div>
     </section>
 
@@ -963,7 +953,7 @@
     </section>
   </main>
 
-  <!-- Floating Mini Audio Bar for Mobile -->
+  <!-- Floating Mini Audio Bar -->
   <div id="tts-floating-bar">
     <div class="tts-status-text" id="tts-status-label">🔊 正在粵語朗讀重點...</div>
     <div class="tts-ctrl-group">
@@ -978,6 +968,10 @@
       <span class="mob-icon">🏠</span>
       <span>首頁</span>
     </button>
+    <button type="button" class="mob-tab" data-target="view-textbook">
+      <span class="mob-icon">📖</span>
+      <span>全書</span>
+    </button>
     <button type="button" class="mob-tab" data-target="view-focus">
       <span class="mob-icon">🎯</span>
       <span>重點</span>
@@ -986,10 +980,6 @@
       <span class="mob-icon">✍️</span>
       <span>測驗</span>
     </button>
-    <button type="button" class="mob-tab" data-target="view-curriculum">
-      <span class="mob-icon">📚</span>
-      <span>大綱</span>
-    </button>
     <button type="button" class="mob-tab" data-target="view-schedule">
       <span class="mob-icon">📅</span>
       <span>進度</span>
@@ -997,12 +987,12 @@
   </nav>
 
   <footer>
-    <div>保健員證書學習及溫習系統｜專為手機及平板溫習設計</div>
-    <span class="footer-version" style="font-size:0.75rem; color:#86868b;">Version: v0.5 (Build 20261216)</span>
+    <div>保健員證書學習及溫習系統｜同學共享全課文版</div>
+    <span class="footer-version" style="font-size:0.75rem; color:#86868b;">Version: v0.6 (Build 20261216)</span>
   </footer>
 
   <script>
-    console.log("%c Project Version %c v0.5 [2026-12-16] ", "background:#0f766e;color:#fff;padding:2px 6px;border-radius:3px 0 0 3px;", "background:#0f172a;color:#5eead4;padding:2px 6px;border-radius:0 3px 3px 0;");
+    console.log("%c Project Version %c v0.6 [2026-12-16] ", "background:#0f766e;color:#fff;padding:2px 6px;border-radius:3px 0 0 3px;", "background:#0f172a;color:#5eead4;padding:2px 6px;border-radius:0 3px 3px 0;");
 
     // ==========================================
     // 1. ONE-TIME LOGIN GATE (SAFE STORAGE WRAPPER)
@@ -1064,15 +1054,29 @@
       checkAuth();
     });
 
-    // Font size toggle
     document.getElementById("toggle-font").addEventListener("click", function() {
       document.body.classList.toggle("large-font");
       this.textContent = document.body.classList.contains("large-font") ? "標準字體" : "字體放大";
     });
 
+    document.getElementById("btn-copy-url").addEventListener("click", function() {
+      var shareUrl = "https://jason-9981.github.io/book/health_worker/";
+      var btn = this;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(function() {
+          btn.textContent = "✅ 已複製網址！";
+          setTimeout(function() { btn.textContent = "📋 一鍵複製分享網址"; }, 2500);
+        });
+      } else {
+        prompt("請複製以下網址分享給同學：", shareUrl);
+      }
+    });
+
     // ==========================================
-    // 2. EMBEDDED SEED DATA (WITH EXPLICIT CITATIONS)
+    // 2. COMPLETE TEXTBOOK UNITS DATA (UNITS 1–13)
     // ==========================================
+    var TEXTBOOK_UNITS = [{"id": "tb_u1", "code": "單元（一）", "title": "課程及行業介紹（第1–33頁）", "pages": "第 1–33 頁", "isTest1": true, "summary": "掌握香港安老服務政策、社署統一評估機制、院舍分類、《安老院條例》(第459章)及保健員十大法定職責與註冊條件。", "speech": "單元一課程及行業介紹完整課文：總面授時數為312小時，包括課堂262小時、院舍參觀8小時、院舍實習40小時及期末筆試2小時。期末實務試每人45至47分鐘。香港安老服務目標以老有所屬和持續照顧為基本主導原則。社區老人評估小組CGAT由醫院管理局提供。受資助長期護理服務分社區照顧服務及住宿照顧服務兩大類。特別事故須於3個曆日內呈報。保健員註冊有效期不超過5年，首要條件是完成社署批准的訓練課程。", "content": "\n        <h4>1.1 課程簡介與考核結構（第1頁）</h4>\n        <ul>\n          <li><strong>法例依據</strong>：修畢獲社會福利署批准之訓練課程，可根據《安老院規例》（第459A章）申請註冊為保健員。</li>\n          <li><strong>總面授時數（312 小時）</strong>：課堂 <strong>262 小時</strong> ＋ 院舍參觀 <strong>8 小時</strong> ＋ 院舍實習 <strong>40 小時</strong> ＋ 期末筆試 <strong>2 小時</strong>（參觀與實習須達 <strong>100% 出席</strong>）。</li>\n          <li><strong>期末實務試</strong>：不計入課時內，個人考核每人 <strong>45–47 分鐘</strong>，完班後 7 個工作天內進行正考（最多 1 次補考機會）。</li>\n        </ul>\n        <h4>1.2 香港長者福利及安老服務概況（第1–9頁）</h4>\n        <ul>\n          <li><strong>安老服務政策目標</strong>：以「<span class=\"highlight\">老有所屬</span>」和「<span class=\"highlight\">持續照顧</span>」為主導原則，達至「老有所養、老有所屬、老有所為」。</li>\n          <li><strong>安老服務統一評估機制（2000年11月推行）</strong>：由認可評估員（社工、護士、PT、OT）採用國際認可工具評估長者護理需要；<strong>資助長期護理服務中央輪候冊</strong>於 2003年11月28日實施。</li>\n          <li><strong>社區老人評估小組（CGAT）</strong>：由<span class=\"highlight\">醫院管理局</span>提供外展診症、專科轉介及院舍員工培訓。</li>\n          <li><strong>受資助長期護理服務（兩大類）</strong>：\n            <ul>\n              <li><strong>社區照顧服務</strong>：① 綜合家居照顧服務（IHCS）、② 改善家居及社區照顧服務（EHCCS）、③ 長者日間護理中心／單位。</li>\n              <li><strong>住宿照顧服務</strong>：① 安老院（2003年1月1日前申請）、② 護理安老院（Care &amp; Attention Home）、③ 護養院（Nursing Home）。</li>\n            </ul>\n          </li>\n          <li><strong>長者中心服務三大類</strong>：長者地區中心（DECC）、長者鄰舍中心（NEC）、長者支援服務隊（附設於地區中心，推動長者義工）。</li>\n          <li><strong>長者社區照顧服務券（2013年9月）＆ 院舍照顧服務券</strong>：採用「<span class=\"highlight\">錢跟人走</span>」及「能者多付」原則（院舍券設 6 個月試用期，自付額上限為面值 150%）。</li>\n          <li><strong>改善買位計劃（1998年起）</strong>：甲一級人均樓面淨面積 <strong>9.5 平方米</strong>（40宿位標準編制共 21.5 人：主管1、護士2、PT 0.5、保健員2、護理員8、助理員8）。</li>\n        </ul>\n        <h4>1.3 安老院法例及《安老院實務守則》（第10–29頁）</h4>\n        <ul>\n          <li><strong>三層規管架構</strong>：《安老院條例》（第459章）、《安老院規例》（第459A章）、《安老院實務守則》（共十六章，遵照守則是發牌條件）。</li>\n          <li><strong>服務質素標準（SQS 16項標準・四大原則）</strong>：① 資料提供（標準1–3）、② 服務管理（標準4–9，每年至少 1 次火警演習；實務守則規定每 6 個月至少 1 次）、③ 對使用者的服務（標準10–11）、④ 尊重服務使用者的權利（標準12–16）。</li>\n          <li><strong>其他相關法例要點</strong>：\n            <ul>\n              <li>《個人資料(私隱)條例》六大保障原則：收集、準確及保留、使用、保安、公開政策、查閱及改正（不遵守執行通知最高罰款 $50,000 及監禁 2 年）。</li>\n              <li>《廢物處置(醫療廢物)規例》：須由持牌收集商運送至持牌處置設施並保存運載記錄。</li>\n              <li>《防止賄賂條例》（第201章）：利益包括金錢、禮物、貸款、佣金等，<strong>不包括款待</strong>（即場享用的食物或飲品）。</li>\n            </ul>\n          </li>\n        </ul>\n        <h4>1.4 保健員十大職責及註冊條件（第30–33頁・問答必背）</h4>\n        <ol>\n          <li>定期為住客進行健康檢查和記錄健康狀況（血壓、脈搏、體溫、排泄和情緒變化等），及早發現疾病；</li>\n          <li>妥善保存和適時更新住客的健康記錄（病歷、治療計劃、藥物、覆診及住院詳情）；</li>\n          <li>與到診醫生及醫護人員保持緊密合作，跟進保健照顧計劃；</li>\n          <li>與住客的監護人／保證人／家人／親屬保持溝通，適時通報健康情況；</li>\n          <li>按醫囑協助住客安全地使用藥物；</li>\n          <li>按需要設計餐單和協助住客使用餵食管進食；</li>\n          <li>協助住客進行簡單的運動；</li>\n          <li>為住客處理傷口或壓力性損傷（壓瘡）敷藥；</li>\n          <li>當發生意外或緊急事故時，為住客提供基本急救；</li>\n          <li>指導護理員有關健康護理的基本知識、日常起居照顧、使用簡單醫療儀器及消毒用具、填寫工作記錄冊等。</li>\n        </ol>\n        <p><strong>註冊條件與有效期</strong>：① 完成社署署長批准的訓練課程；② 具相關專業經驗或技能令署長信納為合適人選（無相關犯罪紀錄）。註冊有效期<strong>不超過 5 年</strong>。</p>\n        "}, {"id": "tb_u2", "code": "單元（二）", "title": "長者護理的基礎知識（第34–56頁）", "pages": "第 34–56 頁", "isTest1": true, "summary": "WHO全人健康四大範疇、馬斯洛五層需求、長者生理與心理老化轉變、安多酚作用、高血壓/RA/OA及協助長者適應院舍生活。", "speech": "單元二長者護理的基礎知識完整課文：世界衛生組織全人健康包含生理、心理、社交及靈性四大範疇。馬斯洛人類需求五層次由低至高為生理需求、安全需求、社會需求、自我地位及自尊、自我實現。適量運動時腦部會分泌安多酚，使人愉快、驅除焦慮和抑鬱，亦是天然止痛劑。高血壓定義為靜止收縮壓持續大於或等於140，舒張壓持續大於或等於90。類風濕關節炎RA呈對稱性紅腫熱痛、天鵝頸變形及清晨僵硬；骨關節炎OA為軟骨退化磨損及長出骨刺。協助長者適應院舍包括入院前實地參觀、鼓勵帶同適量個人物品加強歸屬感。", "content": "\n        <h4>2.1 健康的概念與馬斯洛需求層次（第34–40頁）</h4>\n        <ul>\n          <li><strong>WHO 全人健康四大範疇</strong>：<span class=\"highlight\">生理</span>（器官機能正常）、<span class=\"highlight\">心理</span>（精神情緒穩定）、<span class=\"highlight\">社交</span>（融入人群維持良好關係）、<span class=\"highlight\">靈性</span>（找到人生意義與價值）。</li>\n          <li><strong>馬斯洛（Maslow）人類需求五個層次（由低至高）</strong>：① 生理需求（食物、水、空氣、性） &rarr; ② 安全需求 &rarr; ③ 社會需求（愛情、友誼、隸屬感） &rarr; ④ 自我地位及自尊 &rarr; ⑤ 自我實現。</li>\n          <li><strong>運動與戒煙健康原則</strong>：每日累積至少 <strong>30 分鐘</strong>體力活動（每次不少於 10 分鐘）；飽餐後須待 <strong>1 小時</strong>再運動。每支香煙含超過 <strong>4,000 種化學物質</strong>及 <strong>43 種致癌物</strong>，令壽命縮短 5–15 分鐘。</li>\n        </ul>\n        <h4>2.2–2.3 正常老化 vs 疾病警號（第41–52頁）</h4>\n        <ul>\n          <li><strong>生理老化轉變與疾病警號對照</strong>：\n            <ul>\n              <li><strong>眼部</strong>：老花、淚管閉塞（正常老化）；眼痛眼紅視力急降（青光眼）；眼鏡無法糾正之視力模糊（白內障）。</li>\n              <li><strong>觸覺與心肺</strong>：指尖觸覺及冷熱感減退；單側手腳突然無力麻痺（中風）；平路步行即氣喘喘鳴（COPD／心衰竭）。</li>\n              <li><strong>消化與泌尿</strong>：腸蠕動慢易便秘、牙齒脫落；大便出血或習慣突變（腸癌）；夜尿頻密；男性尿頻排尿不淨血尿（前列腺肥大）。</li>\n              <li><strong>筋骨肌肉（a項）</strong>：① 關節痛楚（尤以過重者膝關節）；② 脊柱向前彎；③ 肌肉及平衡力下降易跌倒。</li>\n            </ul>\n          </li>\n          <li><strong>心理調適與安多酚（第46頁第6點）</strong>：適量運動時腦部會分泌<span class=\"highlight\">安多酚（Endorphins）</span>，使人愉快、驅除焦慮抑鬱，並是一種<span class=\"highlight\">天然止痛劑</span>。</li>\n          <li><strong>長者四大常見疾病精要</strong>：\n            <ul>\n              <li><strong>糖尿病</strong>：一型（青少年為主，佔3%，胰島素分泌不足）；二型（中年為主，佔97%，胰島素抗拒）。病徵：疲倦、口乾尿頻、易餓、體重下降、腳麻痺、傷口難癒、陰部痕癢。</li>\n              <li><strong>高血壓</strong>：靜止狀態收縮壓持續 <span class=\"highlight\">&ge; 140 mmHg</span>，舒張壓持續 <span class=\"highlight\">&ge; 90 mmHg</span>（90%原發性、10%繼發性，俗稱「無形殺手」）。</li>\n              <li><strong>類風濕性關節炎（RA）vs 骨關節炎（OA）（第49頁）</strong>：RA 屬自身免疫滑膜炎（女性多3–5倍），呈<span class=\"highlight\">對稱性紅腫熱痛</span>、「天鵝頸變形」、<span class=\"highlight\">清晨睡醒特別僵硬</span>；OA 為局部軟骨退化磨損、邊緣長骨刺。</li>\n              <li><strong>抑鬱症 vs 焦慮症</strong>：抑鬱症（情緒低落、失興趣、過份自責、有自殺傾向）；焦慮症（心跳加速、頭暈、口乾、出汗、肌肉繃緊、坐立不安）。</li>\n            </ul>\n          </li>\n        </ul>\n        <h4>2.4 協助長者適應安老院生活（第53–56頁・長問答必背）</h4>\n        <ul>\n          <li><strong>適應困難六大原因（第53頁）</strong>：① 習慣自主難依從定時紀律；② 改變生活習慣覺失去意義；③ 與不同背景院友同住易生磨擦；④ 受「養兒防老」觀念影響誤以為遭兒女拋棄；⑤ 認知或自理能力下降致自我評價低；⑥ 事前資訊不足對院舍存誤解。</li>\n          <li><strong>七大協助方法（第55–56頁）</strong>：① 入院前安排家人陪同<span class=\"highlight\">實地參觀</span>；② 提供私人空間，<span class=\"highlight\">鼓勵帶同適量個人物品</span>（相片、慣用杯子）<span class=\"highlight\">加強歸屬感</span>；③ 提供環境導向（介紹設施、叫援鐘、探訪時間）；④ 固定員工耐心溝通；⑤ 鼓勵參與力所能及的活動（摺衫、派碗筷）；⑥ 善用屏風保障私隱；⑦ 記錄並定時向家人上級匯報。</li>\n        </ul>\n        "}, {"id": "tb_u3", "code": "單元（三）", "title": "基礎護理技巧與人體結構（第57–111頁）", "pages": "第 57–111 頁", "isTest1": true, "summary": "護理程序五步驟、護理計劃五原則、口腔護理、沐浴水溫程序、十二大生理系統解剖功能、心循環「左二右三」及生命表徵正常值。", "speech": "單元三基礎護理技巧與人體結構完整課文：護理程序五個步驟依次為評估、診斷、計劃、執行、檢討。護理計劃五原則為一致性、時效性、個別性、可行性、可測量性。沐浴程序手持花灑先冷水後熱水，關水先關熱水後關冷水，水溫大約40度，高血壓或心臟病宜37至38度。神經系統包括中樞神經、周圍神經12對腦神經及31對脊神經、自主神經。心瓣口訣左二右三，左心房與左心室之間為二尖瓣，右心房與右心室之間為三尖瓣。血液中血漿佔55%，血細胞佔45%，血小板幫助血液凝結及傷口癒合。正常生命表徵：耳溫36至37.9度，成人脈搏60至100次，成人呼吸12至20次，正常血壓收縮壓100至130，舒張壓60至80，亞洲成人標準BMI為18.5至22.9。", "content": "\n        <h4>3.1 護理程序五步驟與計劃原則（第57–64頁）</h4>\n        <ul>\n          <li><strong>五個循環步驟（必須按順序）</strong>：<span class=\"highlight\">評估（Assessment）&rarr; 診斷（Diagnosis）&rarr; 計劃（Planning）&rarr; 執行（Implementation）&rarr; 檢討（Evaluation）</span>。</li>\n          <li><strong>資料收集工具</strong>：會談、觀察、檢查（《安老院規例》規定每 12 個月最少體檢 1 次）、<strong>高登 Gordon 十一項功能性健康型態</strong>（附錄一）。</li>\n          <li><strong>護理診斷優先次序</strong>：威脅生命者最優先（如呼吸道清除功能失效）&gt; 影響身心健康而不威脅生命者（如便秘）&gt; 與疾病無直接關係者（如知識缺失）；並參考馬斯洛需求層次。</li>\n          <li><strong>護理計劃五原則</strong>：<span class=\"highlight\">一致性、時效性、個別性、可行性、可測量性</span>。</li>\n        </ul>\n        <h4>3.2 個人護理技巧（第65–78頁）</h4>\n        <ul>\n          <li><strong>頭髮檢查與杜頭蝨（第68–69頁）</strong>：頭蝨不會跳躍或飛行，經直接毛髮接觸傳播；用密齒梳（篦）由髮根梳向髮端；髮際塗凡士林防藥液入眼耳；杜蝨藥最多連續使用 <strong>3 次</strong>；衣物被單須以至少 <strong>54°C 熱水</strong>清洗烘乾（無法清洗者放入密封膠袋最少 <strong>2 週</strong>）。</li>\n          <li><strong>口腔護理（第70–72頁）</strong>：活動假牙除下刷洗後<strong>浸泡於清水中</strong>；用血管鉗包紗布清潔時鉗尖不可外露，紗布不可過濕防嗆咳，每支棉棒只抹一次不回抹；使用呼吸機者須由護士負責口腔護理。</li>\n          <li><strong>沐浴與水溫程序（第73–76頁）</strong>：手持花灑，<span class=\"highlight\">先冷水、後熱水</span>（關水先關熱水後關冷水）；水溫 <span class=\"highlight\">40°C</span>（高血壓／心臟病宜 <strong>37–38°C</strong>）；護理人員先用手試水溫，再請長者試水溫；避開飯前後 1 小時。</li>\n          <li><strong>穿脫衣物原則（第76頁）</strong>：<span class=\"highlight\">先脫健側、後脫患側；先穿弱側、後穿健側</span>。</li>\n          <li><strong>冷熱敷與溫水擦浴（第77–79頁）</strong>：冷敷（使血管收縮、止痛去腫，冰水比例 1:1，每次 15–20 分鐘）；熱敷（使血管擴張、促循環，每次 15–20 分鐘，急性炎症禁用）；溫水擦浴後 <strong>30 分鐘</strong>覆檢體溫。</li>\n        </ul>\n        <h4>3.3 人體十二大系統結構與功能（第79–90頁）</h4>\n        <svg viewBox=\"0 0 640 260\" style=\"width:100%;max-width:600px;height:auto;display:block;margin:10px auto;background:#f8fafc;border-radius:12px;border:1px solid #cbd5e1;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">心臟血液雙循環流程圖（「左二右三」心瓣記憶法）</text>\n  <!-- Pulmonary Loop (Left side of diagram = Right heart) -->\n  <rect x=\"20\" y=\"45\" width=\"260\" height=\"190\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <text x=\"150\" y=\"68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">肺循環（低含氧血 → 氣體交換）</text>\n  <text x=\"150\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">上/下腔大靜脈 → 右心房</text>\n  <text x=\"150\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">↓ 經過【三尖瓣】（右3）</text>\n  <text x=\"150\" y=\"136\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">右心室 → 肺動脈瓣 → 肺動脈</text>\n  <text x=\"150\" y=\"162\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">肺部肺泡進行氣體交換（排CO₂吸O₂）</text>\n  <text x=\"150\" y=\"188\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">↓ 肺靜脈（高含氧血）→ 左心房</text>\n  <text x=\"150\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">*例外：肺動脈帶缺氧血；肺靜脈帶含氧血</text>\n\n  <!-- Arrow between -->\n  <path d=\"M285 140 L315 140\" stroke=\"#0f766e\" stroke-width=\"3\" marker-end=\"url(#arrow)\"/>\n\n  <!-- Systemic Loop (Right side = Left heart) -->\n  <rect x=\"320\" y=\"45\" width=\"300\" height=\"190\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n  <text x=\"470\" y=\"68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">體循環（高含氧血 → 輸送全身）</text>\n  <text x=\"470\" y=\"95\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">左心房接收肺靜脈高含氧血</text>\n  <text x=\"470\" y=\"122\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">↓ 經過【二尖瓣】（左2）</text>\n  <text x=\"470\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">左心室（心壁最厚）→ 主動脈瓣</text>\n  <text x=\"470\" y=\"175\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">→ 主動脈 → 全身各器官微血管交換</text>\n  <text x=\"470\" y=\"205\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">新陳代謝後缺氧血經大靜脈回流右心房</text>\n</svg>\n        <ul>\n          <li><strong>1. 神經系統</strong>：中樞神經（腦及脊髓）、周圍神經（<strong>12對腦神經、31對脊神經</strong>）、自主神經（交感及副交感神經）。</li>\n          <li><strong>2. 內分泌系統</strong>：<span class=\"highlight\">腦垂腺、甲狀腺、副甲狀腺、腎上腺、胰臟、睪丸和卵巢</span>。</li>\n          <li><strong>3. 感覺器官</strong>：眼、耳、鼻、舌（舌尖甜/鹹、舌緣酸、舌根苦）。</li>\n          <li><strong>4. 循環系統 &amp; 5. 淋巴系統</strong>：動脈送高含氧血出心臟（除肺動脈）；靜脈送低含氧血回心臟（除肺靜脈）；微血管負責物質交換。血液含血漿 55% ＋ 血細胞 45%（紅血球壽命約 120 天攜氧、白血球免疫、<span class=\"highlight\">血小板壽命 5–9 天助凝血及傷口癒合</span>）。淋巴系統排出組織間隙過多水份（中樞神經系統除外）。</li>\n          <li><strong>6. 呼吸系統</strong>：上呼吸道（鼻腔、咽、喉）＋下呼吸道（氣管、支氣管）＋肺（<strong>左二右三葉</strong>）。</li>\n          <li><strong>7. 骨骼 &amp; 8. 肌肉系統</strong>：骨骼五大功能（支持、保護內臟、肌肉附著運動、製造血液、貯存鈣和磷）。</li>\n          <li><strong>9. 消化 &amp; 10. 泌尿系統</strong>：小腸（十二指腸、空腸、迴腸）；泌尿系統（<span class=\"highlight\">腎臟、輸尿管、膀胱、尿道</span>）。</li>\n          <li><strong>11. 生殖 &amp; 12. 表皮系統</strong>：皮膚分表皮及真皮，具保護、調節體溫、感覺、分泌排泄、形成維生素 D、免疫及色素形成功能。</li>\n        </ul>\n        <h4>3.4 生命表徵正常數值與異常觀察（第91–106頁）</h4>\n        <ul>\n          <li><strong>清醒程度 AVPU</strong>：Alert（完全清醒）&rarr; Verbal（對聲音有反應）&rarr; Pain（對痛楚有反應）&rarr; Unresponsive（昏迷）。</li>\n          <li><strong>體溫正常值</strong>：口探 36.0–37.2°C｜肛探 36.0–37.9°C｜腋探 35.6–36.7°C｜<span class=\"highlight\">耳探 36.0–37.9°C</span>（向後向上拉直耳道）。</li>\n          <li><strong>脈搏、呼吸、血壓與血氧</strong>：成人脈搏 <strong>60–100 次/分</strong>（長者 60–70 次）；成人呼吸 <strong>12–20 次/分</strong>（長者 12–18 次）；正常血壓收縮壓 <strong>100–130 mmHg</strong>、舒張壓 <strong>60–80 mmHg</strong>；正常血氧 SpO₂ <strong>95–100%</strong>（COPD 患者 88–92% 屬可接受）。</li>\n          <li><strong>亞洲成人 BMI 標準</strong>：&lt;18.5 過輕｜<strong>18.5–22.9 標準</strong>｜23.0–24.9 超重｜&ge;25.0 肥胖。</li>\n        </ul>\n        "}, {"id": "tb_u4", "code": "單元（四）", "title": "長者生理狀況及護理技巧（第112–328頁）", "pages": "第 112–328 頁", "isTest1": false, "summary": "八大系統常見疾病與臨床護理：肺結核/COPD/氧氣抽痰/氣管造口、冠心病/中風、白內障/青光眼、尿喉/腹膜透析、糖尿病驗血糖打針、壓瘡分期與鼻胃管。", "speech": "單元四長者生理狀況及護理技巧重點：呼吸困難時應讓長者坐起不少於45度。使用氧氣機五呎範圍內嚴禁吸煙或生火，氧氣機隔塵網每星期用清水清潔一次。抽痰吸力調校至150至200毫米水銀柱，抽吸管放入4至8吋深時無須使用吸力，間歇旋轉抽吸每次3至5秒，總時間不超過15秒，兩次之間休息2至3分鐘。冠心病心絞痛舌底丸最多含服三粒，每粒相隔五分鐘，開瓶後兩個月未用完須棄掉。鼻胃管餵食pH值必須小於或等於5.5，抽出未消化奶多於100毫升或多於上餐一半須停餵，餵飼瓶不高於鼻端2呎，每秒3至4滴。", "content": "\n        <h4>4.1–4.3 呼吸系統疾病、氧氣治療、抽痰及氣管造口（第112–149頁）</h4>\n        <ul>\n          <li><strong>呼吸困難緊急處理</strong>：讓長者坐起<span class=\"highlight\">不少於 45°</span>（端坐臥式）、觀察痰液顏色（鐵銹色＝肺炎；綠膿＝細菌感染；血絲＝肺部出血）、按醫囑給氧或抽痰。</li>\n          <li><strong>肺結核（PTB）＆ COPD</strong>：肺結核經空氣飛沫核傳播，全監督短期治療（DOTS）需 6–12 個月（服藥 2 週後傳染性大減；Rifampicin 會令尿液眼淚呈橙紅色）。COPD 患者不可給予過高濃度氧氣，以免抑制呼吸中樞引致二氧化碳瀦留（氧中毒）。</li>\n          <li><strong>氧氣治療紅線</strong>：氧氣樽指針跌至紅色（1/4 以下）須更換；<span class=\"highlight\">5 呎範圍內嚴禁吸煙或生火</span>；氧氣機隔塵網<strong>每星期用清水清潔 1 次</strong>，每兩個月檢查 1 次。</li>\n          <li><strong>抽痰技巧參數</strong>：吸力調校至 <span class=\"highlight\">150–200 mmHg</span>；抽吸管（10–14 Fr）放入氣道 <strong>4–8 吋（10–20 cm）</strong>時<span class=\"highlight\">無須使用吸力</span>；間歇旋轉抽吸每次 <strong>3–5 秒</strong>，總抽吸時間<span class=\"highlight\">不可超過 15 秒</span>，兩次之間休息 <strong>2–3 分鐘</strong>；抽吸瓶液面不可超過 2/3。</li>\n          <li><strong>氣管造口護理</strong>：不可用紗布緊蓋造口；切忌用棉花棒清潔內管內端；洗澡水花須在造口以下；更換及清潔內管須在註冊護士監督下進行。</li>\n        </ul>\n        <h4>4.4–4.6 循環系統疾病與心臟起搏器（第150–183頁）</h4>\n        <ul>\n          <li><strong>心絞痛 vs 心肌梗塞（第161–165頁）</strong>：心絞痛休息或含服<strong>硝酸甘油（脷底丸）</strong>可緩解；心肌梗塞劇痛持續 <strong>&gt; 30 分鐘</strong>且連服 3 粒脷底丸無效。</li>\n          <li><strong>脷底丸服用與貯存</strong>：坐著含於舌底（不可吞服），每隔 <strong>5 分鐘</strong>含 1 粒，最多 <strong>3 粒</strong>無效即召 999；須存於<strong>棕色玻璃瓶</strong>陰涼乾燥處（切勿放雪櫃或貼身衣袋），<strong>開瓶後 2 個月</strong>未用完須棄掉。</li>\n          <li><strong>腦血管意外（中風）</strong>：缺血性中風黃金溶栓時間為發病後 <strong>3 小時內</strong>；預防壓瘡須<strong>至少每 2 小時轉身 1 次</strong>；餵食時將食物放入口腔<strong>健側</strong>。</li>\n          <li><strong>心臟起搏器護理</strong>：遠離強電磁場（發電廠、微波爐）及禁做磁力共振（MRI）；每日量度一分鐘整脈並隨身攜帶識別卡。</li>\n        </ul>\n        <h4>4.7–4.8 眼耳鼻喉疾病與滴藥技巧（第184–215頁）</h4>\n        <ul>\n          <li><strong>白內障術後護理</strong>：3 個月內勿搓眼、勿朝開刀側睡、勿提重物彎腰及用力排便。</li>\n          <li><strong>青光眼</strong>：正常眼壓 12–21 mmHg；避免在黑暗處久留（防瞳孔擴大令眼壓升高），禁用阿托平類眼藥水。</li>\n          <li><strong>結膜炎（紅眼症）</strong>：接觸隔離，不可共用毛巾，臥床時頭部傾向患眼側以防分泌物流向健眼。</li>\n        </ul>\n        <h4>4.9–4.27 排泄、內分泌、骨骼、皮膚（壓瘡）及消化（胃喉）護理（第216–328頁）</h4>\n        <svg viewBox=\"0 0 640 185\" style=\"width:100%;max-width:600px;height:auto;display:block;margin:10px auto;background:#f8fafc;border-radius:12px;border:1px solid #cbd5e1;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">鼻胃管（胃喉）餵食四大安全數據紅線（實務篇-9 必考）</text>\n  <rect x=\"20\" y=\"42\" width=\"142\" height=\"125\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text x=\"91\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">1. 胃液酸鹼值</text>\n  <text x=\"91\" y=\"96\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#dc2626\">pH ≦ 5.5</text>\n  <text x=\"91\" y=\"122\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">抽5ml胃液測試紙</text>\n  <text x=\"91\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">無液體則側臥等</text>\n  <text x=\"91\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">15–30分鐘再抽</text>\n\n  <rect x=\"172\" y=\"42\" width=\"142\" height=\"125\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text x=\"243\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">2. 剩餘未消化奶</text>\n  <text x=\"243\" y=\"94\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#dc2626\">&gt;100ml 或</text>\n  <text x=\"243\" y=\"114\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">多於上餐一半</text>\n  <text x=\"243\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">立即停止餵飼</text>\n  <text x=\"243\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">並通知上級</text>\n\n  <rect x=\"324\" y=\"42\" width=\"142\" height=\"125\" rx=\"10\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.5\"/>\n  <text x=\"395\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#115e59\">3. 高度與滴速</text>\n  <text x=\"395\" y=\"94\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f766e\">不高於鼻端2呎</text>\n  <text x=\"395\" y=\"116\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f766e\">每秒 3–4 滴</text>\n  <text x=\"395\" y=\"142\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">排走喉管空氣後</text>\n  <text x=\"395\" y=\"156\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">調校滴速開關</text>\n\n  <rect x=\"476\" y=\"42\" width=\"144\" height=\"125\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"548\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#92400e\">4. 餵飼姿勢時間</text>\n  <text x=\"548\" y=\"94\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#b45309\">半坐臥 &gt; 30°</text>\n  <text x=\"548\" y=\"116\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b45309\">維持 30–45 分鐘</text>\n  <text x=\"548\" y=\"142\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">餵後先用清水沖管</text>\n  <text x=\"548\" y=\"156\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">防止倒流與阻塞</text>\n</svg>\n        <ul>\n          <li><strong>導尿管與失禁護理</strong>：尿袋必須掛在<strong>低於膀胱水平</strong>（不可觸地）以防尿液逆流致尿道炎；失禁抹拭必須<strong>由前向後</strong>，每塊濕棉只用一次。</li>\n          <li><strong>糖尿病與胰島素</strong>：正常空腹血糖約 4–7 mmol/L；注射胰島素（如 Humulin R）須於<strong>餐前 30 分鐘</strong>皮下注射並輪換注射部位；若長者清醒出現低血糖（手震、標冷汗、頭暈），立即給予含糖飲品或方糖。</li>\n          <li><strong>壓瘡（壓力性損傷）預防與分期</strong>：好發於骨突處（尾龍骨/骶骨、腳跟、手肘、髖部）；第一期皮膚完整呈不褪色紅斑 &rarr; 第二期表皮真皮破損起水泡 &rarr; 第三期全層皮膚缺損見皮下脂肪 &rarr; 第四期深及肌肉骨骼。預防關鍵：<strong>每 2 小時轉換體位</strong>、使用減壓氣墊及護墊。</li>\n          <li><strong>鼻胃管餵食紅線（見上圖）</strong>：抽出 5ml 胃液測 pH 試紙必須 <span class=\"highlight\">&le; 5.5</span>；剩餘未消化奶 <span class=\"highlight\">&gt; 100ml 或多於上餐一半</span>即停餵並報告；餵飼瓶不高於鼻端 <strong>2 呎</strong>，滴速 <strong>每秒 3–4 滴</strong>；餵後先用清水沖管，維持半坐臥（&gt;30°）<strong>30–45 分鐘</strong>。</li>\n        </ul>\n        "}, {"id": "tb_u5", "code": "單元（五）", "title": "長者心理及精神狀況及護理技巧（第329–375頁）", "pages": "第 329–375 頁", "isTest1": false, "summary": "柏金遜症（多巴胺不足）、精神分裂症、長者自殺先兆與預防、認知障礙症（遊走/幻覺/溝通）、失眠處理、善終五階段及虐老六大類別。", "speech": "單元五長者心理及精神狀況及護理技巧重點：柏金遜症是由於腦部黑質退化未能產生足夠多巴胺，四大徵狀為靜止性震顫、肌肉僵硬呈齒輪狀、動作遲緩及平衡困難急碎細步。認知障礙症最常見為阿茲海默症及血管性痴呆症，與患者溝通時語調平穩緩慢、每句只說一個要點、直接叫人名避免用代名詞、選擇不超過兩個、不可與患者爭辯。庫勒羅思瀕死心理五階段為否認期、憤怒期、討價還價期、憂鬱期、接受期。虐老六大類別包括身體虐待、精神虐待、疏忽照顧、侵吞財產、遺棄長者及性虐待。", "content": "\n        <h4>5.1–5.5 柏金遜症、精神疾病及長者自殺預防（第329–342頁）</h4>\n        <ul>\n          <li><strong>柏金遜症（Parkinson's Disease）</strong>：腦部「<strong>黑質</strong>」急劇退化，未能產生足夠神經傳遞介質「<span class=\"highlight\">多巴胺（Dopamine）</span>」。四大典型徵狀：① 靜止性震顫（搓丸樣）；② 肌肉僵硬（面具臉、齒輪狀僵硬）；③ 動作遲緩（字體愈寫愈小）；④ 平衡困難（急碎細步向前衝）。</li>\n          <li><strong>長者自殺高危因素與謬誤</strong>：75 歲以上獨居／未婚男士、長期病患、抑鬱症屬高危；切忌誤信「有自殺危機的人不應提及自殺」，應正面傾聽並即時通報及填寫《特別事故報告》。</li>\n        </ul>\n        <h4>5.6–5.7 認知障礙症與行為溝通處理（第343–350頁）</h4>\n        <ul>\n          <li><strong>兩大主要類型</strong>：① <strong>阿茲海默症（Alzheimer's）</strong>：腦萎縮，呈漸進式衰退；② <strong>血管性痴呆症（多發梗塞性）</strong>：多次中風所致，呈<strong>梯級式衰退</strong>。</li>\n          <li><strong>黃金溝通技巧（第349頁）</strong>：① 語調平穩緩慢，每句只說<strong>一個要點</strong>；② 直接叫人名，<strong>避免使用代名詞</strong>（他、這裡）；③ 問「是/否」簡單問題，抉擇<strong>不超過兩個</strong>；④ 遇到妄想或指控「失去東西」時，<span class=\"highlight\">切勿與患者爭辯</span>，應安撫情緒、轉移注意力並檢查垃圾桶。</li>\n        </ul>\n        <h4>5.8–5.14 睡眠、善終五階段及虐老六大類別（第351–375頁）</h4>\n        <ul>\n          <li><strong>長者睡眠</strong>：65 歲以上平均每日睡眠約 <strong>6.5 小時</strong>（入睡超過 30 分鐘或早醒 30 分鐘以上屬失眠徵狀）。</li>\n          <li><strong>庫勒羅思（Kubler-Ross）瀕死心理五階段</strong>：<span class=\"highlight\">① 否認期 &rarr; ② 憤怒期 &rarr; ③ 討價還價期 &rarr; ④ 憂鬱期 &rarr; ⑤ 接受期</span>；臨終感官中<strong>聽覺是最後消失</strong>。</li>\n          <li><strong>虐老六大類別（第364–365頁・自修工作紙必考）</strong>：<span class=\"highlight\">① 身體虐待、② 精神虐待、③ 疏忽照顧、④ 侵吞財產、⑤ 遺棄長者、⑥ 性虐待</span>。</li>\n          <li><strong>安老工作者六大態度（第374頁）</strong>：耐心、主動、尊重、接納、同理心、真摯。</li>\n        </ul>\n        "}, {"id": "tb_u6", "code": "單元（六）", "title": "安老院服務及管理（第376–402頁）", "pages": "第 376–402 頁", "isTest1": false, "summary": "日常活動編排原則、四項必須書面同意事項、《安老院規例》第16條記錄保存、六大類特別事故（3個曆日內呈報）、督導三功能及醫療疏忽三要素。", "speech": "單元六安老院服務及管理重點：處理以下四項事宜必須先取得住客及監護人書面同意：使用約束物品、發放個人資料、代為存放財物及身份證、用藥特別安排。特別事故須在三個曆日包括公眾假期內向社署牌照處提交事故報告，包括不尋常死亡、失蹤報警、虐老、爭執報警、嚴重藥物事故、以及連續最少24小時受影響的停水停電火警等。督導包括行政、教育及支援三大功能。醫療疏忽成立須證明謹慎責任、違反謹慎責任及因果關係三項要素。", "content": "\n        <h4>6.1–6.2 日常管理與特別事故呈報（第376–388頁）</h4>\n        <ul>\n          <li><strong>四項必須事前取得書面同意及授權事宜（第379頁）</strong>：① 使用約束物品；② 發放住客個人資料；③ 安老院代為存放財物／身份證／覆診卡；④ 用藥的特別安排。</li>\n          <li><strong>記錄及報告五大原則</strong>：準確而真實、簡潔、清晰、統一、保密。火警演習須<strong>至少每 6 個月舉行 1 次</strong>。</li>\n          <li><strong>六大類特別事故（須於事件發生後 <span class=\"highlight\">3 個曆日（包括公眾假期）內</span>呈報社署牌照處）</strong>：\n            <ol>\n              <li>住客不尋常死亡／嚴重意外導致死亡（或接獲死因庭傳票）；</li>\n              <li>住客失蹤及報警求助；</li>\n              <li>院舍內證實／懷疑有員工虐老；</li>\n              <li>院舍內有爭執以致需要報警求助；</li>\n              <li>嚴重藥物事故（誤服、漏服、多服或服成藥致須入院）；</li>\n              <li>重大事故致日常運作<strong>連續最少 24 小時受影響</strong>（停食水、停沖廁水、停電、火警、天災、樓宇破損）。</li>\n            </ol>\n          </li>\n        </ul>\n        <h4>6.3–6.6 住客權利、督導及法律責任（第389–402頁）</h4>\n        <ul>\n          <li><strong>聯合國老年人五大原則（1991年）</strong>：獨立、參與、照顧、自我充實、尊嚴。</li>\n          <li><strong>督導三大功能（第394頁）</strong>：<span class=\"highlight\">行政功能、教育功能、支援功能</span>（會面須一對一、預約及記錄）。</li>\n          <li><strong>知情同意與醫療疏忽（第397–401頁）</strong>：簡單程序（如量體溫）屬默示同意；複雜／具風險程序須書面同意。醫療疏忽成立須同時證明三要素：① <strong>謹慎責任</strong>；② <strong>違反謹慎責任</strong>；③ <strong>因果關係</strong>。</li>\n        </ul>\n        "}, {"id": "tb_u7", "code": "單元（七）", "title": "社康護理服務介紹（第403–412頁）", "pages": "第 403–412 頁", "isTest1": false, "summary": "社康護理服務與精神科社康服務、醫管局社區老人評估小組（CGAT）、衞生署長者健康外展隊五大服務及長者覆診出院準備清單。", "speech": "單元七社康護理服務介紹重點：社康護理服務將醫院護理帶到病者家中以紓緩門診壓力。衞生署在全港設立18支長者健康外展隊，服務包括健康教育、院舍人員培訓、疫苗注射、傳染病及藥物管理評估、以及免費實地口腔檢查的長者牙科外展服務計劃。陪診時如長者有哮喘或心臟病，必須帶備哮喘噴劑或脷底丸等應急藥物。", "content": "\n        <h4>7.1–7.3 社康護理、CGAT 與衞生署長者健康外展隊（第403–406頁）</h4>\n        <ul>\n          <li><strong>社康護理服務（CNS）＆ 精神科社康服務</strong>：由醫院管理局專科訓練護士上門探訪，提供注射胰島素、洗傷口、換胃喉／尿喉、腹膜透析護理及精神健康危機介入。</li>\n          <li><strong>衞生署長者健康外展服務（全港 18 支隊伍）五大服務</strong>：① 探訪院舍舉辦健康教育；② 為院舍護理人員提供培訓；③ 安排院友及員工接種預防疫苗；④ 提供傳染病控制及藥物管理評估；⑤ 免費實地口腔檢查及治療（長者牙科外展服務計劃）。</li>\n        </ul>\n        <h4>7.4 護理出院計劃與陪診準備（第407–412頁）</h4>\n        <ul>\n          <li><strong>出院核心文件</strong>：病人出院撮要（Discharge Summary）、護理病人摘要（Nursing Summary）、覆診紙（Appointment Slip）、檢查預約紙及最新藥物名單。</li>\n          <li><strong>陪診必備清單</strong>：身份證、覆診卡、剩餘藥物、院舍生命表徵護理紀錄、化驗樣本（如需要）、足夠金錢；哮喘或心臟病長者必須隨身帶備<strong>應急藥物（哮喘噴劑、脷底丸）</strong>；行動不便者可預約 <strong>NEATS（非緊急救護運送服務）</strong>或易達巴士。</li>\n        </ul>\n        "}, {"id": "tb_u8", "code": "單元（八）", "title": "運動、復康及扶抱技巧（第413–449頁）", "pages": "第 413–449 頁", "isTest1": false, "summary": "長者運動三部曲、正確坐臥標準（椅高/深、枕高）、物理治療被動運動禁忌、職業治療、助行器「好上壞落」及安全扶抱轉移原則。", "speech": "單元八運動復康及扶抱技巧重點：長者運動步驟為熱身運動、健體運動、緩和運動。正確坐椅靠背傾斜約115度，高度39至50厘米，深度為大腿長度減5厘米，枕頭厚度5至10厘米。被動運動不適用於急性損傷、急性風濕性關節炎、未癒合骨折及深部靜脈栓塞患者。量度助行器高度時手肘微曲15至20度，量度手腕至地面距離。上落樓梯口訣為好上壞落。安全扶抱必須腰背挺直、屈膝紮馬，扶抱大關節如盤骨及肩胛骨，切勿拉扯癱瘓手腳。", "content": "\n        <h4>8.1–8.4 長者運動、正確坐臥姿勢與復康治療（第413–429頁）</h4>\n        <ul>\n          <li><strong>運動三部曲</strong>：熱身運動（活絡 5–10 分鐘 ＋ 伸展 10–15 分鐘，每個動作維持 10–30 秒）&rarr; 健體運動（椅上操、毛巾操、靜態平衡離地 5cm 維持 5–10 秒）&rarr; 緩和運動（呼吸練習 2–3 分鐘 ＋ 伸展，助排除肌酸）。</li>\n          <li><strong>正確坐臥尺寸標準（第425頁）</strong>：座椅靠背傾斜 <strong>115°</strong>、高度 <strong>39–50 cm</strong>、深度為<strong>大腿長度減 5 cm</strong>（大小腿成 90°）；枕頭厚度 <strong>5–10 cm</strong>；避免俯臥及以手枕頭睡覺。</li>\n          <li><strong>物理治療（PT）vs 職業治療（OT）</strong>：PT 運用水、電、熱、運動療法改善心肺及關節功能（<strong>被動運動禁忌</strong>：急性損傷／急性風濕關節炎、未癒合骨折、深部靜脈栓塞）；OT 訓練日常生活自理（ADL）、家居環境改善（扶手）及推薦輔助器具（長柄夾子）。</li>\n        </ul>\n        <h4>8.5–8.6 助行器、輪椅操作及安全扶抱原則（第430–449頁）</h4>\n        <svg viewBox=\"0 0 640 175\" style=\"width:100%;max-width:600px;height:auto;display:block;margin:10px auto;background:#f8fafc;border-radius:12px;border:1px solid #cbd5e1;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">助行器步行與上落樓梯口訣圖解（單元八 8.5節）</text>\n  <rect x=\"20\" y=\"40\" width=\"290\" height=\"118\" rx=\"10\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"1.5\"/>\n  <text x=\"165\" y=\"64\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f766e\">🚶 平路三步曲（手杖／四腳叉）</text>\n  <text x=\"165\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e293b\">預備：健側手握杖（手肘微曲 15–20°）</text>\n  <text x=\"165\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">① 杖前一步 → ② 弱腳行前 → ③ 好腳跟上</text>\n  <text x=\"165\" y=\"138\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">*助行架：先提架向前一臂距離，腳勿越出架外</text>\n\n  <rect x=\"330\" y=\"40\" width=\"290\" height=\"118\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text x=\"475\" y=\"64\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b45309\">🪜 上落樓梯口訣：「好上壞落」</text>\n  <text x=\"475\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">⬆ 上樓梯（好上）：好腳先上 → 弱腳及杖跟上</text>\n  <text x=\"475\" y=\"116\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">⬇ 落樓梯（壞落）：杖先落 → 弱腳落 → 好腳落</text>\n  <text x=\"475\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">口訣：「好人上天堂，壞人落地獄」</text>\n</svg>\n        <ul>\n          <li><strong>輪椅操作要訣（第433–435頁）</strong>：成人常用座位闊度 16 吋或 18 吋；上行人道邊先踩傾後杆撬起前小輪；上斜路向前推（過重可走 S 形）；<strong>落斜路必須背對斜路慢慢溜後</strong>，保健員站在輪椅後方控制。</li>\n          <li><strong>扶抱手握法與安全原則（第436–445頁）</strong>：穿臂握法（移向床頭）、肩胛抱法（單人輪椅過床）、扣手腕法（雙人移向床頭）。<strong>安全鐵則</strong>：鎖好輪椅及床轆、靠近長者縮短距離、<span class=\"highlight\">腰背挺直、屈膝紮馬用下肢發力</span>、扶抱大關節（肩胛骨、盤骨），切勿拉扯中風患肢。</li>\n        </ul>\n        "}, {"id": "tb_u9", "code": "單元（九）", "title": "營養及飲食（第450–472頁）", "pages": "第 450–472 頁", "isTest1": true, "summary": "七大營養素、長者食物金字塔份量、健康飲食六大原則（日日2+3）、特別膳食（低鈉/醣質交換法/低普林/腎病）、IDDSI 8級軟餐及凝固粉沖調。", "speech": "單元九營養及飲食完整課文：健康飲食原則包括飲食均衡、少吃鹽糖脂肪、多吃高纖維食物、日日2加3即最少兩份水果及三份蔬菜、適量維生素礦物質、避免過量膽固醇。服食薄血丸Warfarin長者切勿進食過多深綠色蔬菜。糖尿病飲食運用醣質交換法，一份醣質等於10克醣質即約一滿湯匙白飯。凝固粉沖調須同向攪拌20秒靜置1分鐘，不可預先調校大量待用。餵食時長者挺直坐起頭部微向前傾，確保吞下每一口才繼續餵，出現嗆咳立即停止餵食及餵水並檢查口腔。", "content": "\n        <h4>9.1–9.2 七大營養素、健康飲食原則與特別膳食（第450–462頁）</h4>\n        <ul>\n          <li><strong>七大營養素</strong>：碳水化合物、蛋白質、脂肪、維他命（脂溶性 A,D,E,K；水溶性 B,C）、纖維素、礦物質（鈣、磷、鐵、鉀、鈉）、水份（每日建議飲用 6–8 杯）。</li>\n          <li><strong>健康飲食六大原則（A–F）</strong>：① 飲食均衡；② 少吃鹽、糖、脂肪；③ 多吃高纖維；④ <span class=\"highlight\">日日「2加3」（最少 2 份水果 ＋ 3 份蔬菜）</span>；⑤ 適量維生素及礦物質；⑥ 避免過量膽固醇（服薄血丸 Warfarin 者須控制深綠色蔬菜攝取）。</li>\n          <li><strong>四大特別膳食</strong>：\n            <ul>\n              <li><strong>高血壓（低鈉）</strong>：每日鈉攝取量不超過 <strong>2,300 mg</strong>（低鈉食品每份 &lt;140 mg），避開醃製罐頭加工食品。</li>\n              <li><strong>糖尿病（醣質交換法）</strong>：1 份醣質 ＝ <strong>10 克醣質</strong>（約 1 滿湯匙／1/5 碗白飯、半片方包、1 個細蘋果、半條香蕉）。</li>\n              <li><strong>痛風（低普林餐）</strong>：戒動物內臟、貝殼海產、濃湯、豆類、菇類、菠菜、椰菜花。</li>\n              <li><strong>腎病餐</strong>：低蛋白質、低鹽、嚴格限制水份（防肺積水及高血壓）。</li>\n            </ul>\n          </li>\n        </ul>\n        <h4>9.3–9.4 吞嚥困難、IDDSI 8級標準、凝固粉及餵食技巧（第463–472頁）</h4>\n        <ul>\n          <li><strong>吞嚥困難四大高危食物</strong>：① 易碎細粒（餅乾、果仁）；② 稀薄液體（白開水、清湯）；③ 太黏稠（年糕、湯圓、糉）；④ 滑溜食物（腸粉、魚丸、果凍）。</li>\n          <li><strong>輔助餐具</strong>：<strong>斜口杯</strong>（減少頭部後仰防嗆咳）、<strong>高低碟</strong>（方便中風單手舀食）、加厚／有角度手柄食具、單向吸管、防滑墊。</li>\n          <li><strong>凝固粉與 IDDSI 框架</strong>：約 200ml 清澈流質加入指定匙數凝固粉，<span class=\"highlight\">連續同向攪拌 20 秒，靜置 1 分鐘</span>，不可預先大量調校。IDDSI 分為 0–7 級（0–4級為流質及糊狀，4–7級為不同軟硬度固體軟餐）。</li>\n          <li><strong>安全餵食程序</strong>：坐直 90° 頭部微向前傾 &rarr; 餐前先餵少量暖開水濕潤 &rarr; 確保每口吞下才餵下一口 &rarr; 餐後喝水並檢查口腔無殘渣 &rarr; <strong>若出現嗆咳立即停止餵食餵水</strong>，讓長者休息並檢查口腔。</li>\n        </ul>\n        "}, {"id": "tb_u10", "code": "單元（十）", "title": "藥物認識與安全派藥（第473–498頁）", "pages": "第 473–498 頁", "isTest1": true, "summary": "藥物代謝排泄器官、劑型與醫囑縮寫（q.d./b.i.d./t.i.d./q.i.d./p.r.n.）、常用藥物副作用、存放溫度（2–8°C / 25°C）、「三核五對」及過期藥物廢物處理。", "speech": "單元十藥物認識完整課文：藥物主要在肝臟代謝，主要在腎臟排泄。一茶匙等於5毫升，一湯匙等於15毫升。常見醫囑縮寫：q.d.每天一次，b.i.d.一天兩次，t.i.d.一天三次，q.i.d.一天四次，a.c.飯前，p.c.飯後，p.r.n.需要時。強心藥Digoxin服用前必須先量度心尖脈率，若少於每分鐘60次須暫停服用並通知護士醫生。一般藥物存放在室溫約25度左右，需雪藏藥物存放在2至8度雪櫃內切勿放冰格。派藥嚴格執行三核五對，倒出過多藥水必須丟棄不可倒回藥瓶。過期或剩餘藥物屬於化學廢物，不可丟進垃圾桶或廁所。", "content": "\n        <h4>10.1 藥物基本認識、單位縮寫與長者常用藥物（第473–484頁）</h4>\n        <ul>\n          <li><strong>體內過程</strong>：吸收 &rarr; 分佈 &rarr; <strong>代謝（主要在肝臟）</strong> &rarr; <strong>排泄（主要在腎臟）</strong>。</li>\n          <li><strong>常用單位與縮寫</strong>：1 gm ＝ 1,000 mg；1 L ＝ 1,000 ml；<strong>1 茶匙 ＝ 5 ml</strong>；<strong>1 湯匙 ＝ 15 ml</strong>。q.d.（每日1次）、b.i.d./b.d.（每日2次）、t.i.d./t.d.s.（每日3次）、q.i.d.（每日4次）、o.m.（每早）、nocte（每晚）、q.o.d.（隔日）、a.c.（飯前）、p.c.（飯後）、stat（即時）、p.r.n.（需要時）、S.L.（舌下）。</li>\n          <li><strong>高危藥物派藥前監察紅線</strong>：\n            <ul>\n              <li><strong>支氣管擴張劑（Ventolin）</strong>：若同時用類固醇預防噴劑，須<strong>先用擴張劑，隔 1 分鐘再用預防噴劑</strong>；副作用為心跳加速、手震。</li>\n              <li><strong>強心藥（Digoxin / Lanoxin）</strong>：派藥前必須量度心尖脈率，<span class=\"highlight\">若少於 60 次/分鐘須暫停服用</span>並通知護士及醫生。</li>\n              <li><strong>降血壓藥（Betaloc, Aldomet 等）</strong>：若收縮壓低於 <strong>90 mmHg</strong> 須暫停服用並覆檢。</li>\n              <li><strong>利尿劑（Lasix）</strong>：若處方每日兩次（BD），應安排在<strong>早上及下午較早時間</strong>派發，避免夜尿影響睡眠。</li>\n              <li><strong>薄血丸（Warfarin）</strong>：避免大量進食含維他命 K 的綠葉蔬菜（如菠菜）、牛油果、奇異果。</li>\n            </ul>\n          </li>\n        </ul>\n        <h4>10.2–10.3 藥物儲存、「三核五對」、記錄代號及棄置（第485–498頁）</h4>\n        <ul>\n          <li><strong>儲存溫度規定</strong>：一般藥物存於室溫約 <span class=\"highlight\">25°C 左右</span>陰涼乾燥處；標籤註明雪藏者存於 <span class=\"highlight\">2–8°C 專用雪櫃</span>（切勿放冰格）。</li>\n          <li><strong>「三核」時間點</strong>：① 從藥櫃／藥車取出藥瓶或藥袋時核對；② 從容器取出藥物前核對；③ 把藥瓶蓋好／藥袋封好放回藥櫃前核對。</li>\n          <li><strong>「五對」內容</strong>：<span class=\"highlight\">病人對、藥物對、劑量對、時間對、途徑對</span>。</li>\n          <li><strong>給藥記錄表異常代號</strong>：<strong>H</strong>（Home Leave 回家度假）、<strong>F</strong>（Fasting 禁食）、<strong>R</strong>（Refuse 拒絕服藥）、<strong>O</strong>（Others 其他，如嘔吐出藥物）。</li>\n          <li><strong>過期及剩餘藥物棄置（第498頁）</strong>：不可給他人使用，<strong>不可丟棄於垃圾桶或廁所</strong>；根據《廢物處置(化學廢物)規例》，過期藥物屬<strong>化學廢物</strong>，須妥善包裝標識並上鎖貯存，交由持牌化學廢物收集商處置並保存運載記錄。</li>\n        </ul>\n        "}, {"id": "tb_u11", "code": "單元（十一）", "title": "環境安全及預防意外（第499–514頁）", "pages": "第 499–514 頁", "isTest1": false, "summary": "院舍六大常見意外（跌倒、哽嚥、燒傷、利器、針刺、誤服藥物）急救與預防、意外報告書內容及約束物品使用十大原則與禁忌。", "speech": "單元十一環境安全及預防意外重點：發現長者跌倒切勿急於扶起，先檢查知覺及傷勢，通知主管、檢查生命表徵、必要時圍屏風、通知家屬及填寫意外報告。足踝扭傷首48小時不可按摩，採用RICE原則即休息、冰敷、包紮、承高。輕微燒傷在水喉下沖洗10分鐘，切勿刺穿水泡或塗抹任何藥物。針刺意外即時擠出血液並以肥皂清水徹底清洗消毒包紮，向上司報告並往急症室求醫。約束物品必須作為最後選擇，取得長者、家人及醫生同意，固定於床架可動部分並留有兩根手指空隙，最少每兩小時鬆開檢查及轉身一次，不可使用上鎖約束帶或固定於可移動床欄。", "content": "\n        <h4>11.1–11.3 六大常見意外急救與處理（第499–509頁）</h4>\n        <ul>\n          <li><strong>1. 跌倒處理流程（實務篇-5 考核項目）</strong>：立即通知當值主管 &rarr; <span class=\"highlight\">切勿急於扶起長者</span>，先查知覺 &rarr; 圍屏風查生命表徵及有否骨折（長短腳）&rarr; 決定召救護車或用起重機／足夠人手扶起 &rarr; 通知家屬並填寫《意外事件報告》。</li>\n          <li><strong>扭傷 RICE 原則（首 48 小時切勿按摩）</strong>：<strong>R</strong>est（休息）、<strong>I</strong>ce（冰敷）、<strong>C</strong>ompression（彈性繃帶包紮）、<strong>E</strong>levation（承高患處）。</li>\n          <li><strong>2. 燒傷三級與急救（第504頁）</strong>：第一級（表皮紅腫痛）、第二級（傷及真皮起水泡）、第三級（全層壞死無痛感需植皮）。急救用冷水沖洗 <span class=\"highlight\">10 分鐘</span>，<strong>三大禁忌：切勿刺穿水泡、切勿塗抹任何藥物、切勿過度降溫</strong>。</li>\n          <li><strong>3. 針刺意外處理（第505頁）</strong>：立即從傷口擠出血液 &rarr; 以肥皂及清水徹底清洗、消毒包紮 &rarr; 向上司／感染控制組報告 &rarr; 前往急症室求醫（乙肝感染率約 6–30%、丙肝 3–10%、愛滋 0.4%）。</li>\n        </ul>\n        <h4>11.4 約束物品使用原則與禁忌（第510–514頁）</h4>\n        <ul>\n          <li><strong>核心原則</strong>：應為最後選擇（絕不可作懲罰或方便員工）；須先評估並取得<strong>長者、家人／監護人及醫生同意</strong>；以快速鬆開結綁於<strong>床架可動部分</strong>，鬆緊度可放入 <span class=\"highlight\">2 根手指</span>；<span class=\"highlight\">最少每 2 小時鬆開檢查及轉身 1 次</span>；每日最少評估是否繼續使用 1 次（每半年檢討）。</li>\n          <li><strong>六大嚴格禁忌</strong>：不可未經核准擅用；<strong>不可使用裝上鎖的約束物品</strong>；不可固定於兩件不同物件（如椅與床）；<strong>不可固定於可移動床欄上</strong>；不可留利器打火機在旁。</li>\n        </ul>\n        "}, {"id": "tb_u12", "code": "單元（十二）", "title": "傷口護理及感染控制（第515–577頁）", "pages": "第 515–577 頁", "isTest1": false, "summary": "清潔、消毒與滅菌法（高壓蒸氣參數）、漂白水稀釋比例、傷口紅黃黑分類及無菌換症、醫療廢物袋分類、感染鏈、53種法定傳染病及PPE穿除。", "speech": "單元十二傷口護理及感染控制完整課文：高壓蒸氣滅菌標準為121度15分鐘、126度10分鐘、134度3分鐘，化學指示帶達標由白色變黑色。家用漂白水稀釋比例：1比99用於一般環境清潔，1比49用於嘔吐物排泄物分泌物，1比4用於血液濺溢，必須冷水開稀並於24小時內用畢。紅色傷口代表健康肉芽組織應予保護，黃色傷口有腐肉或感染應予清潔，黑色傷口組織壞死須行擴創術。利器箱載滿四分之三即70至80%滿便應蓋好封妥棄於紅膠袋並打鵝頸結。每50個宿位須設1個特定隔離房間。", "content": "\n        <h4>12.1 消毒與滅菌法、漂白水稀釋標準（第515–521頁）</h4>\n        <svg viewBox=\"0 0 640 190\" style=\"width:100%;max-width:600px;height:auto;display:block;margin:10px auto;background:#f8fafc;border-radius:12px;border:1px solid #cbd5e1;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">5.25% 家用漂白水稀釋比例速查圖（必須冷水開稀・24小時內用畢）</text>\n  <rect x=\"20\" y=\"42\" width=\"186\" height=\"130\" rx=\"10\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"2\"/>\n  <text x=\"113\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0f766e\">1 : 99</text>\n  <text x=\"113\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">500 ppm (0.05%)</text>\n  <text x=\"113\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">1份漂白水 + 99份冷水</text>\n  <text x=\"113\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">一般環境清潔</text>\n  <text x=\"113\" y=\"156\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">傢俬、地板、日常抹拭</text>\n\n  <rect x=\"227\" y=\"42\" width=\"186\" height=\"130\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#b45309\">1 : 49</text>\n  <text x=\"320\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">1,000 ppm (0.1%)</text>\n  <text x=\"320\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">1份漂白水 + 49份冷水</text>\n  <text x=\"320\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">嘔吐物 / 排泄物</text>\n  <text x=\"320\" y=\"156\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">分泌物污染、浸洗膠腰盆</text>\n\n  <rect x=\"434\" y=\"42\" width=\"186\" height=\"130\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <text x=\"527\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#b91c1c\">1 : 4</text>\n  <text x=\"527\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">10,000 ppm (1%)</text>\n  <text x=\"527\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e293b\">1份漂白水 + 4份冷水</text>\n  <text x=\"527\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">血液濺溢表面</text>\n  <text x=\"527\" y=\"156\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">血漬污染、抽痰瓶清洗</text>\n</svg>\n        <ul>\n          <li><strong>物理消毒法</strong>：低溫消毒（62°C 持續 30 分鐘，牛奶／酒類）；煮沸法（水蓋過物品 1 吋以上、不超過鍋深 2/3，對芽孢及病毒無效，尖銳器械禁用）；流動蒸氣（100°C 15–30 分鐘，便盆餐盤）。</li>\n          <li><strong>物理滅菌法（可殺滅芽孢及病毒）</strong>：\n            <ul>\n              <li><strong>乾熱氣滅菌</strong>：180°C 需 30 分鐘（油類、粉類、凡士林、玻璃尖銳器械）。</li>\n              <li><strong>高壓蒸氣滅菌（Autoclave）</strong>：15 磅/平方吋 <strong>121°C（15分鐘）</strong>｜20 磅 <strong>126°C（10分鐘）</strong>｜30 磅 <strong>134°C（3分鐘）</strong>；滅菌指示帶達標時線條由<strong>白色變為黑色</strong>。</li>\n            </ul>\n          </li>\n          <li><strong>常用化學消毒劑</strong>：70% 火酒（完整皮膚及金屬表面）；洗必泰／沙威隆 1:1000 或 1:100 水溶液（皮膚黏膜及洗傷口）；開封消毒劑不可使用超過 1 天。</li>\n        </ul>\n        <h4>12.2–12.4 傷口紅黃黑分類、無菌換症及醫療廢物（第522–544頁）</h4>\n        <ul>\n          <li><strong>傷口顏色分類（RYB）</strong>：<strong>紅色傷口</strong>（健康肉芽組織，應予保護）；<strong>黃色傷口</strong>（腐肉或感染，應予清潔）；<strong>黑色傷口</strong>（組織壞死結痂，須行擴創術）。</li>\n          <li><strong>無菌區原則（第536頁）</strong>：無菌區邊緣 <strong>1 吋範圍內</strong>視為非無菌；無菌物品保持在腰部以上；換症洗抹由<strong>內至外、上至下</strong>（範圍大於 5 cm）；兩鉗不可互相接觸且鉗尖不可向上；倒溶液離瓶口 2 吋高、標籤向上。</li>\n          <li><strong>利器箱與醫療廢物袋（第543–544頁）</strong>：用後針頭不可回套針套；利器箱載滿 <span class=\"highlight\">3/4（70–80% 滿）</span>即封妥，放入<strong>紅膠袋打鵝頸結</strong>註明「小心利器」。<strong>紅膠袋</strong>（傳染性／染血敷料、利器盒、餵飼針筒）；<strong>黃膠袋</strong>（人體組織殘肢）；<strong>黑／白膠袋</strong>（一般垃圾、尿片、廚餘）。</li>\n        </ul>\n        <h4>12.5–12.12 傳染病預防、隔離室與個人防護裝備 PPE（第545–577頁）</h4>\n        <svg viewBox=\"0 0 640 210\" style=\"width:100%;max-width:600px;height:auto;display:block;margin:10px auto;background:#f8fafc;border-radius:12px;border:1px solid #cbd5e1;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <text x=\"320\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">個人防護裝備（PPE）穿戴與除下標準順序（實務試 II 必考）</text>\n  <rect x=\"20\" y=\"40\" width=\"600\" height=\"65\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n  <text x=\"35\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">✅ 穿戴順序（由頭到腳、由內到外）：</text>\n  <text x=\"35\" y=\"88\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">1. 潔手(20秒) → 2. 外科口罩 → 3. 面罩 → 4. 保護帽 → 5. 保護衣(先頸後腰) → 6. 手套(包衣袖)</text>\n\n  <rect x=\"20\" y=\"120\" width=\"600\" height=\"75\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/>\n  <text x=\"35\" y=\"142\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">⚠️ 除下順序（最髒先除，每除一組即潔手，直接棄有蓋腳踏桶）：</text>\n  <text x=\"35\" y=\"166\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">1. 除手套 → 2. 潔手 → 3. 除保護衣(先腰後頸外反) → 4. 潔手</text>\n  <text x=\"35\" y=\"186\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">→ 5. 除保護帽 → 6. 除面罩 → 7. 牽帶除口罩 → 8. 徹底潔手</text>\n</svg>\n        <ul>\n          <li><strong>感染鏈六要素</strong>：感染原 &rarr; 感染窩 &rarr; 離開門戶 &rarr; 傳染途徑（接觸、飛沫 &gt;5µm 1米內、空氣 &lt;5µm 飛沫核如肺結核水痘麻疹、共通媒介物、病媒、垂直）&rarr; 進入門戶 &rarr; 易感性宿主。</li>\n          <li><strong>疥瘡處理（第557頁）</strong>：患者衣物床單須用 <span class=\"highlight\">60°C 或以上熱水清洗不少於 10 分鐘</span>；難以清洗物件（鞋、被褥）放入膠袋密封擱置<strong>最少 14 日</strong>。</li>\n          <li><strong>隔離室標準（第574頁）</strong>：安老院按<span class=\"highlight\">每 50 個宿位提供 1 個特定隔離房間</span>；本港《預防及控制疾病條例》（第599章）共列明 <strong>53 種法定須呈報傳染病</strong>。</li>\n        </ul>\n        "}, {"id": "tb_u13", "code": "單元（十三）", "title": "急救常識及實務篇 1–10 總覽（第578頁起）", "pages": "第 578 頁 ＋ 實務篇 1–10", "isTest1": false, "summary": "聖約翰急救考試重點（CPR 30:2、哽塞腹部擠壓法、出血休克處理）及全套《實務篇 1–10》考核時間與「★」必考評分準則總表。", "speech": "單元十三急救常識及實務篇總覽：成人心肺復甦法CPR按壓與吹氣比例為30比2，按壓深度5至6厘米，速率每分鐘100至120次。清醒成人氣道完全阻塞哽塞採用腹部擠壓法。實務篇一至十考核標準：轉換體位15分鐘、失禁護理15分鐘、扶抱及餵食20分鐘、感染控制15分鐘、意外處理15分鐘、生命表徵16分鐘、藥物處理16分鐘、傷口換症17分鐘、胃管餵食17分鐘、氧氣治療及抽痰17分鐘。其中生命表徵與藥物處理為期末實務試必考題。", "content": "\n        <h4>13.1 香港聖約翰救護機構急救考試核心精要（3月13日考核）</h4>\n        <ul>\n          <li><strong>成人心肺復甦法（CPR）</strong>：檢查反應及呼吸（不超過 10 秒）&rarr; 召 999 及取 AED &rarr; 胸外按壓位置為兩乳頭連線中央（胸骨下半部），深度 <strong>5–6 cm</strong>，速率 <strong>100–120 次/分鐘</strong>，按壓與人工呼吸比例 <span class=\"highlight\">30 : 2</span>。</li>\n          <li><strong>氣道異物阻塞（哽塞）</strong>：鼓勵用力咳嗽 &rarr; 若完全阻塞無法發聲咳嗽，施行<strong>腹部擠壓法（謙烈治法）</strong>（孕婦及肥胖者改用胸部擠壓法）；若昏迷倒地立即開始 CPR（30:2）並在吹氣前檢查口腔有否異物。</li>\n          <li><strong>嚴重出血與休克</strong>：直接壓法止血（勿拔除嵌入異物，改用環形墊包紮）；休克患者平臥並墊高雙腿（頭部受傷或呼吸困難除外）、保暖、禁飲食。</li>\n        </ul>\n        <h4>13.2 官方《實務篇 1–10》考核時間與核心「★」評分總表</h4>\n        <div style=\"overflow-x:auto;\">\n          <table style=\"width:100%;border-collapse:collapse;font-size:0.85rem;\">\n            <thead>\n              <tr style=\"background:#f1f5f9;\">\n                <th style=\"padding:8px;border:1px solid #cbd5e1;\">實務篇項目</th>\n                <th style=\"padding:8px;border:1px solid #cbd5e1;\">考核時限</th>\n                <th style=\"padding:8px;border:1px solid #cbd5e1;\">性質</th>\n                <th style=\"padding:8px;border:1px solid #cbd5e1;\">核心「★」扣分紅線</th>\n              </tr>\n            </thead>\n            <tbody>\n              <tr><td style=\"padding:8px;border:1px solid #cbd5e1;\"><strong>1. 轉換體位及壓點處理</strong></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">15 分鐘</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">持續評估</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">讀出核對床頭牌牌板、側臥方向正確、脊椎挺直紮馬</td></tr>\n              <tr><td style=\"padding:8px;border:1px solid #cbd5e1;\"><strong>2. 失禁護理</strong></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">15 分鐘</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">持續評估</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">由前向後抹、每塊濕棉只抹一次不回抹、男長者拉包皮並推回</td></tr>\n              <tr><td style=\"padding:8px;border:1px solid #cbd5e1;\"><strong>3. 扶抱技巧及餵食技巧</strong></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">20 分鐘</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">持續評估</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">鎖輪椅轆、腳尖著地、扣安全帶；吞下才再餵、嗆咳即停餵查口腔</td></tr>\n              <tr><td style=\"padding:8px;border:1px solid #cbd5e1;\"><strong>4. 感染控制（PPE穿除）</strong></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">15 分鐘</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">實務試 II</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">洗手揉擦20秒不沖水；按序穿戴及除下PPE（每組除後潔手）</td></tr>\n              <tr><td style=\"padding:8px;border:1px solid #cbd5e1;\"><strong>5. 意外處理、記錄及觀察</strong></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">15 分鐘</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">實務試 III</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">切勿急於扶起跌倒長者、先查知覺、準確填寫意外事件報告</td></tr>\n              <tr style=\"background:#fef2f2;\"><td style=\"padding:8px;border:1px solid #cbd5e1;\"><strong>6. 觀察、量度與記錄生命表徵</strong></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">16 分鐘</td><td style=\"padding:8px;border:1px solid #cbd5e1;\"><span class=\"badge badge-red\">期末必考</span></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">耳溫向後向上拉直、隱蔽數呼吸1分鐘、禁用鉛筆/可擦筆、誤差±2/±5</td></tr>\n              <tr style=\"background:#fef2f2;\"><td style=\"padding:8px;border:1px solid #cbd5e1;\"><strong>7. 藥物處理</strong></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">16 分鐘</td><td style=\"padding:8px;border:1px solid #cbd5e1;\"><span class=\"badge badge-red\">期末必考</span></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">嚴格三核五對、查有效期、不獨留藥物在檯面、親眼確認吞服並鎖藥車</td></tr>\n              <tr><td style=\"padding:8px;border:1px solid #cbd5e1;\"><strong>8. 傷口換症</strong></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">17 分鐘</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">抽籤題</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">兩鉗不互碰且鉗尖不向上、棉球只用一次（內至外、上至下）、記錄滲液</td></tr>\n              <tr><td style=\"padding:8px;border:1px solid #cbd5e1;\"><strong>9. 胃管餵食</strong></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">17 分鐘</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">抽籤題</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">pH≦5.5、剩奶&gt;100ml停餵、不高於鼻端2呎、每秒3–4滴、半坐臥30–45分</td></tr>\n              <tr><td style=\"padding:8px;border:1px solid #cbd5e1;\"><strong>10. 氧氣治療及抽痰技巧</strong></td><td style=\"padding:8px;border:1px solid #cbd5e1;\">17 分鐘</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">抽籤題</td><td style=\"padding:8px;border:1px solid #cbd5e1;\">掛嚴禁吸煙牌、放抽痰管無須吸力、每次3–5秒總時間&le;15秒</td></tr>\n            </tbody>\n          </table>\n        </div>\n        "}];
+
     var STUDY_NOTES = [
       {
         id: "n1_policy",
@@ -1556,21 +1560,6 @@
       }
     ];
 
-    var CURRICULUM_DATA = [
-      { code: "單元（一）", title: "課程及行業介紹（第1–33頁）", focus: true, items: ["1.1 課程簡介", "1.2 香港長者福利及安老服務概況（CGAT、老有所屬、資助長期護理服務）", "1.3 《安老院條例》、《安老院規例》及「安老院實務守則」", "1.4 保健員的職責（1–10項）及註冊條件"] },
-      { code: "單元（二）", title: "長者護理的基礎知識（第34–56頁）", focus: true, items: ["2.1 健康的概念（WHO 四大範疇、馬斯洛五層需求）", "2.2 老化的概念", "2.3 長者的生理及心理變化（筋骨肌肉、運動安多酚、高血壓、RA/OA、抑鬱與焦慮）", "2.4 如何協助長者適應安老院生活（第53頁困難與協助方法）"] },
-      { code: "單元（三）", title: "基礎護理技巧（第57–111頁）", focus: true, items: ["3.1 護理目的、原則及程序（五步驟、計劃五原則）", "3.2 長者的個人護理（第70頁口腔護理、第74頁沐浴水溫程序）", "3.3 人體結構及功能（神經、內分泌、感官、循環左二右三、血液、呼吸、骨骼、消化、泌尿、生殖、皮膚）", "3.4 生命表徵量度、記錄及監察（主觀與客觀觀察、體溫脈搏呼吸血壓 BMI）"] },
-      { code: "單元（四）", title: "長者生理狀況及護理技巧（第112–328頁）", focus: false, items: ["4.1–4.3 呼吸系統疾病及氧氣抽痰護理", "4.4–4.8 循環系統及眼耳鼻喉護理", "4.9–4.14 排泄系統、腹膜透析、失禁及尿喉處理", "4.15–4.17 內分泌系統（糖尿病驗血糖及胰島素）", "4.18–4.24 肌肉骨骼與皮膚系統（壓瘡預防及護理）", "4.25–4.27 消化系統及胃造瘻／鼻胃管護理"] },
-      { code: "單元（五）", title: "長者心理及精神狀況及護理技巧（第329–375頁）", focus: false, items: ["5.1–5.5 長者心理衛生、柏金遜及精神科疾病", "5.6–5.7 認知障礙症簡介及遊走／尖叫行為處理", "5.8–5.11 消閒社交、失眠處理、性需要及善終服務", "5.12–5.14 虐老認識（六大類別）及與長者家屬溝通技巧"] },
-      { code: "單元（六）", title: "安老院服務及管理（第376–402頁）", focus: false, items: ["6.1–6.2 日常起居程序表編訂及特別事故處理", "6.3–6.4 住客健康記錄及權利", "6.5–6.6 護理員工督導及法律責任"] },
-      { code: "單元（七）", title: "社康護理服務介紹（第403–412頁）", focus: false, items: ["7.1–7.2 社康護理及精神科社康服務", "7.3–7.4 醫管局 CGAT、衛生署長者健康外展隊及護理出院計劃"] },
-      { code: "單元（八）", title: "運動、復康及扶抱技巧（第413–449頁）", focus: false, items: ["8.1–8.4 長者運動、坐臥姿勢、物理治療及職業治療", "8.5–8.6 助行器具、輪椅使用及安全扶抱轉移技巧"] },
-      { code: "單元（九）", title: "營養及飲食（第450–472頁）", focus: true, items: ["9.1 營養及健康飲食原則（A–F項）", "9.2 特別膳食（低鹽、低糖等）及餐單設計", "9.3 協助飲食及長者常見進食問題（A–G項）、併發症與輔助工具", "9.4 餵食技巧及凝固粉使用"] },
-      { code: "單元（十）", title: "藥物認識（第473–498頁）", focus: true, items: ["10.1 藥物基本認識（英文縮寫、副作用及標籤）", "10.2 藥物處理（存放2–8°C/25°C A–H項、三核五對及注意事項）", "10.3 棄置藥物的處理方法"] },
-      { code: "單元（十一）", title: "環境安全及預防意外（第499–514頁）", focus: false, items: ["11.1–11.3 常見意外（跌倒、骨折、腦震盪）預防及記錄", "11.4 約束物品的使用原則、方法及程序"] },
-      { code: "單元（十二）", title: "傷口護理及感染控制（第515–577頁）", focus: false, items: ["12.1–12.4 消毒技巧、無菌傷口換症及利器受污染物處理", "12.5–12.12 傳染病預防爆發、隔離室及個人防護裝備（PPE）"] },
-      { code: "單元（十三）", title: "急救常識及附錄（第578頁起）", focus: false, items: ["單元十三：急救常識（聖約翰急救考試範圍）", "附錄 1：意外事件報告｜附錄 2：安老院特別事故報告｜附錄 3：藥物風險管理報告"] }
-    ];
 
     // Complete Teaching & Exam Days from Official Timetable (2026-12-10 to 2027-04-07)
     var COURSE_SESSIONS = [
@@ -2112,30 +2101,75 @@
     });
 
     // ==========================================
-    // 6. CURRICULUM RENDERER
+    // 6. FULL HTML TEXTBOOK RENDERER (UNITS 1-13)
     // ==========================================
-    function renderCurriculum() {
-      var list = document.getElementById("curriculum-list");
-      list.innerHTML = CURRICULUM_DATA.map(function(m, idx) {
-        return '<div class="module-card ' + (m.focus ? 'open' : '') + '" id="mod-' + idx + '">' +
-          '<div class="module-head" data-mod-target="mod-' + idx + '">' +
-            '<span><strong>' + m.code + '</strong> ' + m.title + '</span>' +
-            '<span>' + (m.focus ? '<span class="badge badge-red">測驗(1)範圍</span> ' : '') + '▾</span>' +
+    function renderTextbook() {
+      var container = document.getElementById("textbook-container");
+      var kw = document.getElementById("tb-search").value.trim().toLowerCase();
+      var filtered = TEXTBOOK_UNITS.filter(function(u) {
+        if (!kw) return true;
+        return (u.code + u.title + u.summary + u.content).toLowerCase().indexOf(kw) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center; color:var(--text-muted);">找不到符合「' + kw + '」的課文內容，請嘗試其他關鍵字。</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(function(u, idx) {
+        var shouldOpen = kw.length > 0 || u.isTest1;
+        return '<div class="tb-unit-card ' + (shouldOpen ? 'open' : '') + '" id="tb-card-' + u.id + '">' +
+          '<div class="tb-unit-head" data-tb-target="tb-card-' + u.id + '">' +
+            '<div style="min-width:0;">' +
+              '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">' +
+                '<span class="badge badge-teal">' + u.code + '</span>' +
+                '<span class="badge badge-amber">' + u.pages + '</span>' +
+                (u.isTest1 ? '<span class="badge badge-red">測驗(1)範圍</span>' : '') +
+              '</div>' +
+              '<div style="font-weight:800; font-size:1.02rem; color:#0f172a;">' + u.title + '</div>' +
+              '<div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">' + u.summary + '</div>' +
+            '</div>' +
+            '<span style="font-size:1.1rem; font-weight:800; color:var(--primary); flex-shrink:0;">▾</span>' +
           '</div>' +
-          '<div class="module-body">' +
-            '<ul style="margin:0; padding-left:20px;">' +
-              m.items.map(function(i) { return '<li>' + i + '</li>'; }).join("") +
-            '</ul>' +
+          '<div class="tb-unit-body">' +
+            '<div style="display:flex; justify-content:flex-end; margin-bottom:10px;">' +
+              '<button type="button" class="tts-btn" data-tts-id="' + u.id + '">🔊 粵語朗讀本單元精華</button>' +
+            '</div>' +
+            '<div class="note-body">' + u.content + '</div>' +
           '</div>' +
         '</div>';
       }).join("");
 
-      list.querySelectorAll("[data-mod-target]").forEach(function(head) {
+      container.querySelectorAll("[data-tb-target]").forEach(function(head) {
         head.addEventListener("click", function() {
-          document.getElementById(head.dataset.modTarget).classList.toggle("open");
+          document.getElementById(head.dataset.tbTarget).classList.toggle("open");
+        });
+      });
+
+      container.querySelectorAll("[data-tts-id]").forEach(function(btn) {
+        btn.addEventListener("click", function(e) {
+          e.stopPropagation();
+          var uid = btn.dataset.ttsId;
+          if (currentSpeakingId === uid && isSpeaking) {
+            stopSpeech();
+          } else {
+            var unitObj = TEXTBOOK_UNITS.find(function(x) { return x.id === uid; });
+            if (unitObj) startChunkedCantoneseSpeech(unitObj.speech, unitObj.id, unitObj.code + " " + unitObj.title);
+          }
         });
       });
     }
+
+    document.getElementById("tb-search").addEventListener("input", renderTextbook);
+    document.getElementById("btn-expand-all-tb").addEventListener("click", function() {
+      document.querySelectorAll(".tb-unit-card").forEach(function(c) { c.classList.add("open"); });
+    });
+    document.getElementById("btn-collapse-all-tb").addEventListener("click", function() {
+      document.querySelectorAll(".tb-unit-card").forEach(function(c) { c.classList.remove("open"); });
+    });
+    document.getElementById("btn-go-textbook").addEventListener("click", function() {
+      switchTab("view-textbook");
+    });
 
     // ==========================================
     // 7. INTERACTIVE COURSE SCHEDULE & COMPLETION TRACKER
@@ -2289,7 +2323,7 @@
     // ==========================================
     checkAuth();
     renderNotes();
-    renderCurriculum();
+    renderTextbook();
     updateDashboardStats();
     startQuiz("test1");
     loadScheduleState();
